@@ -1,1 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>TS SSC PS Exam Video Studio — Luckylaxman</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  body{background:#0b1120;color:#f8fafc;min-height:100vh;padding:12px}
+  .wrap{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.wrap{grid-template-columns:340px 1fr}}
+  .card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:14px}
+  h1{font-size:1.1rem;color:#38bdf8;margin-bottom:4px}
+  .sub{font-size:.8rem;color:#94a3b8;margin-bottom:12px}
+  label{display:block;font-size:.78rem;color:#cbd5e1;margin:8px 0 4px;font-weight:600}
+  select,button{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:.9rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .btn{cursor:pointer;font-weight:700;border:none;transition:.15s}
+  .btn-play{background:#0284c7}
+  .btn-stop{background:#dc2626}
+  .btn-dl{background:#059669}
+  .btn-wa{background:#16a34a}
+  .btn:active{transform:scale(.98)}
+  .pill{display:inline-block;padding:4px 9px;border-radius:99px;font-size:.72rem;background:#1e293b;color:#38bdf8;border:1px solid #334155;margin:4px 4px 0 0}
+  .stage{display:flex;flex-direction:column;align-items:center;gap:10px}
+  canvas{background:#0f172a;border-radius:14px;border:1px solid #334155;max-width:100%;height:auto;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+  .bar{width:100%;height:8px;background:#1e293b;border-radius:99px;overflow:hidden}
+  .fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#22c55e);transition:width .2s}
+  .status{font-size:.8rem;color:#94a3b8;text-align:center}
+  .wa-box{background:#0f172a;border:1px dashed #334155;border-radius:10px;padding:10px;font-size:.82rem;line-height:1.45;white-space:pre-wrap;color:#e2e8f0;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>TS SSC Physical Science Studio</h1>
+    <div class="sub">12 Chapters • Slow Learners Exam Revision • Luckylaxman...✍️</div>
 
+    <label>Select Chapter (1–12)</label>
+    <select id="chSel"></select>
+
+    <div class="row">
+      <div>
+        <label>Medium</label>
+        <select id="medSel">
+          <option value="en" selected>English Medium</option>
+          <option value="te">Telugu Medium</option>
+        </select>
+      </div>
+      <div>
+        <label>Aspect Ratio</label>
+        <select id="ratioSel">
+          <option value="9:16" selected>9:16 Mobile</option>
+          <option value="16:9">16:9 Classroom</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Voice Speed</label>
+        <select id="spdSel">
+          <option value="0.85" selected>0.85x Slow Learner</option>
+          <option value="1.0">1.0x Normal</option>
+        </select>
+      </div>
+      <div>
+        <label>Voiceover</label>
+        <select id="ttsSel">
+          <option value="on" selected>Voice ON (en-IN / te-IN)</option>
+          <option value="off">Silent Mode</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <button class="btn btn-play" id="playBtn">▶ Play Video</button>
+      <button class="btn btn-stop" id="stopBtn">■ Stop</button>
+    </div>
+    <div class="row">
+      <button class="btn btn-dl" id="recBtn">⬇ Record Video</button>
+      <button class="btn btn-wa" id="waBtn">📋 Copy WhatsApp</button>
+    </div>
+
+    <div style="margin-top:10px">
+      <span class="pill" id="scenePill">Scene 1 / 5</span>
+      <span class="pill">TS SCERT Class 10</span>
+    </div>
+
+    <div class="wa-box" id="waBox"></div>
+  </div>
+
+  <div class="card stage">
+    <canvas id="cv" width="540" height="960"></canvas>
+    <div class="bar"><div class="fill" id="prog"></div></div>
+    <div class="status" id="st">Ready — Tap Play Video to start Indian English voiceover</div>
+  </div>
+</div>
+
+<script>
+const CHAPTERS = [
+  {n:1,en:"Reflection of Light at Curved Surfaces",te:"వక్రతలాల వద్ద కాంతి పరావర్తనం",marks:"6–8 Marks",
+   formula:"1/f = 1/u + 1/v  |  m = -v/u",
+   diag:"mirror",
+   enPts:["Concave mirror converges light; used in headlights & dentist mirrors.","Convex mirror always gives virtual, erect, diminished image (rear-view).","Sign Convention: Distances opposite to incident light are negative."],
+   tePts:["పుటాకార దర్పణం కాంతిని కేంద్రీకరిస్తుంది (హెడ్‌లైట్లు, డెంటిస్ట్).","కుంభాకార దర్పణం ఎల్లప్పుడూ చిన్నదైన నిటారు ప్రతిబింబాన్ని ఇస్తుంది.","సంజ్ఞా సంప్రదాయం: పతన కిరణానికి వ్యతిరేక దిశలో దూరాలు రుణాత్మకం."],
+   enQ:["Q: State mirror formula & magnification.","A: 1/f = 1/u + 1/v; m = hi/ho = -v/u.","Q: Uses of concave & convex mirrors?","A: Concave: torches, solar cookers. Convex: vehicle rear-view."],
+   teQ:["ప్ర: దర్పణ సూత్రం & ఆవర్ధనం రాయండి.","జ: 1/f = 1/u + 1/v; m = -v/u.","ప్ర: పుటాకార, కుంభాకార దర్పణాల ఉపయోగాలు?","జ: పుటాకార: టార్చ్, సోలార్ కుక్కర్. కుంభాకార: రియర్ వ్యూ మిర్రర్."],
+   tipEn:"Remember: Concave f is NEGATIVE (-), Convex f is POSITIVE (+).",
+   tipTe:"గుర్తుంచుకోండి: పుటాకార f రుణాత్మకం (-), కుంభాకార f ధనాత్మకం (+)."},
+  {n:2,en:"Chemical Equations",te:"రసాయన సమీకరణాలు",marks:"4–6 Marks",
+   formula:"2Mg + O2 → 2MgO  |  CaO + H2O → Ca(OH)2",
+   diag:"chem",
+   enPts:["Balanced equation has equal atoms on LHS and RHS (Conservation of Mass).","Exothermic releases heat (respiration); Endothermic absorbs heat.","Four types: Combination, Decomposition, Displacement, Double Displacement."],
+   tePts:["తుల్య సమీకరణంలో ఇరువైపులా పరమాణువుల సంఖ్య సమానం.","ఉష్ణమోచక చర్య ఉష్ణాన్ని విడుదల చేస్తుంది; ఉష్ణగ్రాహక చర్య గ్రహిస్తుంది.","4 రకాలు: సంయోగం, వియోగం, స్థానభ్రంశం, ద్వంద్వ వియోగం."],
+   enQ:["Q: Why should we balance a chemical equation?","A: To obey Law of Conservation of Mass.","Q: Balance: Fe + H2O → Fe3O4 + H2","A: 3Fe + 4H2O → Fe3O4 + 4H2"],
+   teQ:["ప్ర: రసాయన సమీకరణాన్ని ఎందుకు తుల్యం చేయాలి?","జ: ద్రవ్యరాశి నిత్యత్వ నియమం పాటించడానికి.","ప్ర: తుల్యం చేయండి: Fe + H2O → Fe3O4 + H2","జ: 3Fe + 4H2O → Fe3O4 + 4H2"],
+   tipEn:"Always balance Metals first, then Non-metals, then H and O last!",
+   tipTe:"ముందు లోహాలు, తర్వాత అలోహాలు, చివరగా H మరియు O తుల్యం చేయండి!"},
+  {n:3,en:"Acids, Bases and Salts",te:"ఆమ్లాలు, క్షారాలు మరియు లవణాలు",marks:"6–8 Marks",
+   formula:"Acid + Base → Salt + Water  |  pH < 7 Acid",
+   diag:"ph",
+   enPts:["pH Scale (0–14): <7 Acidic, =7 Neutral, >7 Basic.","Baking Soda: NaHCO3 | Washing Soda: Na2CO3.10H2O","Bleaching Powder: CaOCl2 | Plaster of Paris: CaSO4.1/2H2O"],
+   tePts:["pH స్కేల్ (0–14): <7 ఆమ్లం, =7 తటస్థం, >7 క్షారం.","బేకింగ్ సోడా: NaHCO3 | వాషింగ్ సోడా: Na2CO3.10H2O","బ్లీచింగ్ పౌడర్: CaOCl2 | ప్లాస్టర్ ఆఫ్ పారిస్: CaSO4.1/2H2O"],
+   enQ:["Q: Why does tooth decay start when pH < 5.5?","A: Bacteria produce acid that corrodes enamel.","Q: Write 2 uses of Plaster of Paris.","A: Setting fractured bones, making toys & smooth walls."],
+   teQ:["ప్ర: pH 5.5 కంటే తగ్గితే దంతక్షయం ఎందుకు వస్తుంది?","జ: బాక్టీరియా విడుదల చేసే ఆమ్లం ఎనామిల్‌ను నాశనం చేస్తుంది.","ప్ర: ప్లాస్టర్ ఆఫ్ పారిస్ ఉపయోగాలు?","జ: విరిగిన ఎముకల కట్టుకు, బొమ్మల తయారీకి."],
+   tipEn:"ABR Trick: Acid turns Blue litmus Red!",
+   tipTe:"ABR ట్రిక్: ఆమ్లం నీలి లిట్మస్‌ను ఎరుపుగా మారుస్తుంది!"},
+  {n:4,en:"Refraction of Light at Curved Surfaces",te:"వక్రతలాల వద్ద కాంతి వక్రీభవనం",marks:"6–8 Marks",
+   formula:"1/f = 1/v - 1/u  |  1/f = (n-1)(1/R1 - 1/R2)",
+   diag:"lens",
+   enPts:["Convex lens is converging; Concave lens is diverging.","Lens formula has MINUS sign: 1/f = 1/v - 1/u.","Power of lens P = 1/f (in meters), unit is Dioptre (D)."],
+   tePts:["కుంభాకార కటకం కాంతిని కేంద్రీకరిస్తుంది; పుటాకార కటకం వికేంద్రీకరిస్తుంది.","కటక సూత్రంలో మైనస్ (-) ఉంటుంది: 1/f = 1/v - 1/u.","కటక సామర్థ్యం P = 1/f (మీటర్లలో), ప్రమాణం డయాప్టర్ (D)."],
+   enQ:["Q: Write Lens Maker's Formula.","A: 1/f = (n-1)(1/R1 - 1/R2).","Q: Image when object is between F and O of convex lens?","A: Virtual, erect, and magnified image."],
+   teQ:["ప్ర: కటక తయారీ సూత్రం రాయండి.","జ: 1/f = (n-1)(1/R1 - 1/R2).","ప్ర: కుంభాకార కటకంలో F, O మధ్య వస్తువు ఉంటే?","జ: మిథ్యా, నిటారు, పెద్ద ప్రతిబింబం ఏర్పడుతుంది."],
+   tipEn:"Mirror has PLUS (+), Lens has MINUS (-) in the formula!",
+   tipTe:"దర్పణ సూత్రంలో (+), కటక సూత్రంలో (-) గుర్తు ఉంటుంది!"},
+  {n:5,en:"Human Eye and Colourful World",te:"మానవ నేత్రం మరియు రంగుల ప్రపంచం",marks:"6–8 Marks",
+   formula:"Least distance = 25 cm  |  VIBGYOR",
+   diag:"eye",
+   enPts:["Myopia (near-sighted): image before retina → Concave lens.","Hypermetropia (far-sighted): image behind retina → Convex lens.","Blue sky is due to Scattering of light by N2 & O2 molecules."],
+   tePts:["హ్రస్వదృష్టి (Myopia): దూరపు వస్తువులు కనిపించవు → పుటాకార కటకం.","దీర్ఘదృష్టి (Hypermetropia): దగ్గరి వస్తువులు కనిపించవు → కుంభాకార కటకం.","ఆకాశం నీలంగా కనిపించడానికి కారణం కాంతి పరిక్షేపణం."],
+   enQ:["Q: How are Myopia and Hypermetropia corrected?","A: Myopia → Bi-concave lens; Hypermetropia → Bi-convex lens.","Q: Why does the sky appear blue?","A: N2 & O2 scatter short-wavelength blue light strongly."],
+   teQ:["ప్ర: హ్రస్వదృష్టి, దీర్ఘదృష్టి సవరణ ఎలా?","జ: హ్రస్వదృష్టి → పుటాకార కటకం; దీర్ఘదృష్టి → కుంభాకార కటకం.","ప్ర: ఆకాశం నీలంగా ఎందుకు కనిపిస్తుంది?","జ: N2, O2 అణువులు నీలి కాంతిని ఎక్కువగా పరిక్షేపణం చేస్తాయి."],
+   tipEn:"Myopia is short word → Concave; Hypermetropia is long → Convex.",
+   tipTe:"హ్రస్వదృష్టికి పుటాకార, దీర్ఘదృష్టికి కుంభాకార కటకం!"},
+  {n:6,en:"Structure of Atom",te:"పరమాణు నిర్మాణం",marks:"4–6 Marks",
+   formula:"nl^x  |  Max e- in shell = 2n²",
+   diag:"atom",
+   enPts:["4 Quantum Numbers: n (shell), l (shape), ml (orientation), ms (spin).","Aufbau Principle: Electrons fill lowest (n+l) energy orbital first.","Pauli: No two electrons have all 4 quantum numbers same."],
+   tePts:["4 క్వాంటం సంఖ్యలు: n (కక్ష్య), l (ఆకారం), ml (దిశ), ms (స్పిన్).","ఆఫ్‌బౌ నియమం: ఎలక్ట్రాన్లు తక్కువ (n+l) శక్తి ఆర్బిటాల్‌ను ముందు నింపుతాయి.","పౌలీ నియమం: ఏ రెండు ఎలక్ట్రాన్లకు 4 క్వాంటం సంఖ్యలు సమానం కావు."],
+   enQ:["Q: State Hund's Rule.","A: Pairing occurs only after all degenerate orbitals get 1 e- each.","Q: Electronic configuration of Cr (24) & Cu (29)?","A: Cr: [Ar] 4s1 3d5 | Cu: [Ar] 4s1 3d10 (extra stability)."],
+   teQ:["ప్ర: హుండ్ నియమం రాయండి.","జ: సమశక్తి ఆర్బిటాళ్లలో ఒక్కో ఎలక్ట్రాన్ నిండిన తర్వాతే జతకూడుతాయి.","ప్ర: Cr (24), Cu (29) ఎలక్ట్రాన్ విన్యాసం?","జ: Cr: [Ar] 4s1 3d5 | Cu: [Ar] 4s1 3d10."],
+   tipEn:"Remember order: 1s 2s 2p 3s 3p 4s 3d (Moeller Chart).",
+   tipTe:"మాయిలర్ చార్ట్ క్రమం: 1s 2s 2p 3s 3p 4s 3d గుర్తుంచుకోండి."},
+  {n:7,en:"Classification of Elements - Periodic Table",te:"మూలకాల వర్గీకరణ - ఆవర్తన పట్టిక",marks:"6–8 Marks",
+   formula:"18 Groups  |  7 Periods  |  Modern Law (Z)",
+   diag:"periodic",
+   enPts:["Modern Periodic Law is based on Atomic Number (Z).","Down a Group: Atomic radius INCREASES; Ionization Energy DECREASES.","Across a Period: Atomic radius DECREASES; Electronegativity INCREASES."],
+   tePts:["ఆధునిక ఆవర్తన నియమం పరమాణు సంఖ్య (Z) పై ఆధారపడి ఉంటుంది.","గ్రూపులో పైనుంచి కిందకు: పరమాణు వ్యాసార్థం పెరుగుతుంది.","పీరియడ్‌లో ఎడమ నుండి కుడికి: వ్యాసార్థం తగ్గుతుంది, ఋణవిద్యుదాత్మకత పెరుగుతుంది."],
+   enQ:["Q: State Modern Periodic Law.","A: Properties of elements are periodic functions of atomic numbers.","Q: How does atomic radius change in groups & periods?","A: Increases down a group; decreases left to right in a period."],
+   teQ:["ప్ర: ఆధునిక ఆవర్తన నియమం రాయండి.","జ: మూలకాల ధర్మాలు వాటి పరమాణు సంఖ్యల ఆవర్తన ప్రమేయాలు.","ప్ర: గ్రూపులు, పీరియడ్లలో పరమాణు వ్యాసార్థం ఎలా మారుతుంది?","జ: గ్రూపులో పెరుగుతుంది; పీరియడ్‌లో తగ్గుతుంది."],
+   tipEn:"Size ↑ Down a group (more shells), Size ↓ Across a period!",
+   tipTe:"గ్రూపులో కిందకు సైజు పెరుగుతుంది, పీరియడ్‌లో కుడికి తగ్గుతుంది!"},
+  {n:8,en:"Chemical Bonding",te:"రసాయన బంధం",marks:"4–6 Marks",
+   formula:"Ionic (Transfer)  |  Covalent (Sharing)",
+   diag:"bond",
+   enPts:["Ionic bond: Transfer of electrons (Metal + Non-metal, e.g., NaCl).","Covalent bond: Sharing of electrons (Non-metals, e.g., H2O, CH4).","Shapes: CH4 Tetrahedral (109°28'), H2O V-shape (104°31'), NH3 Pyramidal."],
+   tePts:["అయానిక బంధం: ఎలక్ట్రాన్ల బదిలీ (లోహం + అలోహం, ఉదా: NaCl).","సమయోజనీయ బంధం: ఎలక్ట్రాన్ల భాగస్వామ్యం (ఉదా: H2O, CH4).","ఆకారాలు: CH4 చతుర్ముఖీయం, H2O V-ఆకారం, NH3 పిరమిడ్."],
+   enQ:["Q: Difference between Ionic and Covalent compounds?","A: Ionic: high MP, conduct in molten state. Covalent: low MP, poor conductors.","Q: Explain formation of N2 or O2 molecule.","A: N2 has triple bond (3 shared pairs); O2 has double bond."],
+   teQ:["ప్ర: అయానిక, సమయోజనీయ సమ్మేళనాల మధ్య భేదాలు?","జ: అయానిక: అధిక ద్రవీభవన స్థానం. సమయోజనీయ: తక్కువ ద్రవీభవన స్థానం.","ప్ర: N2 మరియు O2 అణువుల బంధాలు?","జ: N2 లో త్రిక బంధం, O2 లో ద్విబంధం ఉంటాయి."],
+   tipEn:"Ionic = Give & Take (NaCl); Covalent = Caring & Sharing (H2O)!",
+   tipTe:"అయానిక = ఇచ్చిపుచ్చుకోవడం (NaCl); సమయోజనీయ = పంచుకోవడం (H2O)!"},
+  {n:9,en:"Electric Current",te:"విద్యుత్ ప్రవాహం",marks:"6–8 Marks",
+   formula:"V = IR  |  Rs = R1+R2  |  1/Rp = 1/R1+1/R2",
+   diag:"circuit",
+   enPts:["Ohm's Law: V = IR at constant temperature (V/I = constant).","Resistance R = ρL/A (depends on Length, Area, Material, Temp).","House wiring is always in PARALLEL so each device gets 220V."],
+   tePts:["ఓమ్ నియమం: స్థిర ఉష్ణోగ్రత వద్ద V = IR.","నిరోధం R = ρL/A (పొడవు, వైశాల్యం, పదార్థం, ఉష్ణోగ్రతపై ఆధారపడుతుంది).","ఇళ్లలో విద్యుత్ వలయం ఎల్లప్పుడూ సమాంతర సంధానంలో ఉంటుంది."],
+   enQ:["Q: State Ohm's Law and draw V-I graph.","A: V ∝ I at constant temp; V-I graph is a straight line through origin.","Q: Why are household appliances connected in parallel?","A: Each gets equal voltage (220V) and works independently."],
+   teQ:["ప్ర: ఓమ్ నియమం మరియు V-I గ్రాఫ్ రాయండి.","జ: స్థిర ఉష్ణోగ్రత వద్ద V ∝ I; గ్రాఫ్ మూలబిందువు గుండా సరళరేఖ.","ప్ర: ఇళ్లలో సమాంతర సంధానం ఎందుకు వాడతారు?","జ: ప్రతి పరికరానికి సమాన వోల్టేజ్ (220V) అందుతుంది."],
+   tipEn:"VIR Triangle: Cover V → I×R; Cover I → V/R; Cover R → V/I!",
+   tipTe:"V = I × R త్రిభుజం గుర్తుంచుకుంటే ఏ లెక్కైనా సులభం!"},
+  {n:10,en:"Electromagnetism",te:"విద్యుదయస్కాంతత్వం",marks:"6–8 Marks",
+   formula:"F = ILB sinθ  |  ε = ΔΦ / Δt",
+   diag:"magnet",
+   enPts:["Oersted: Current carrying wire produces magnetic field around it.","Electric Motor converts Electrical energy → Mechanical energy.","Generator converts Mechanical energy → Electrical energy (Faraday's Law)."],
+   tePts:["ఆయర్‌స్టెడ్: విద్యుత్ ప్రవహించే తీగ చుట్టూ అయస్కాంత క్షేత్రం ఏర్పడుతుంది.","విద్యుత్ మోటార్: విద్యుత్ శక్తిని → యాంత్రిక శక్తిగా మారుస్తుంది.","జనరేటర్: యాంత్రిక శక్తిని → విద్యుత్ శక్తిగా మారుస్తుంది."],
+   enQ:["Q: State Faraday's Law of Electromagnetic Induction.","A: Induced EMF is equal to rate of change of magnetic flux (ε = ΔΦ/Δt).","Q: Difference between AC and DC Generator?","A: AC uses Slip rings; DC uses Split-ring commutator."],
+   teQ:["ప్ర: ఫారడే విద్యుదయస్కాంత ప్రేరణ నియమం రాయండి.","జ: ప్రేరిత EMF అయస్కాంత అభివాహ మార్పు రేటుకు సమానం.","ప్ర: AC మరియు DC జనరేటర్ల మధ్య భేదం?","జ: AC లో స్లిప్ రింగులు, DC లో స్ప్లిట్ రింగులు ఉంటాయి."],
+   tipEn:"Motor = Electricity IN; Generator = Electricity OUT!",
+   tipTe:"మోటార్ = కరెంట్ తీసుకుంటుంది; జనరేటర్ = కరెంట్ ఇస్తుంది!"},
+  {n:11,en:"Principles of Metallurgy",te:"లోహసంగ్రహణ శాస్త్రం",marks:"4–6 Marks",
+   formula:"Fe2O3 + 2Al → 2Fe + Al2O3 + Heat",
+   diag:"metal",
+   enPts:["Froth Flotation is used to concentrate Sulphide ores.","Roasting: Heating in PRESENCE of air | Calcination: ABSENCE of air.","Thermite Reaction (Fe2O3 + 2Al) joins cracked railway tracks."],
+   tePts:["సల్ఫైడ్ ధాతువుల సాంద్రీకరణకు ప్లవన ప్రక్రియ వాడతారు.","భర్జనం (Roasting): గాలి సమక్షంలో | భస్మీకరణం (Calcination): గాలి లేకుండా.","థర్మైట్ చర్యను రైలు పట్టాల అతుకు వేయడానికి వాడతారు."],
+   enQ:["Q: Differentiate Roasting and Calcination.","A: Roasting: with O2 (sulphides). Calcination: without O2 (carbonates).","Q: How do we prevent corrosion of iron?","A: Painting, oiling, galvanization (zinc coating), alloying."],
+   teQ:["ప్ర: భర్జనం మరియు భస్మీకరణం మధ్య భేదం?","జ: భర్జనం: ఆక్సిజన్ సమక్షంలో. భస్మీకరణం: ఆక్సిజన్ లేకుండా.","ప్ర: ఇనుము తుప్పు పట్టకుండా నివారణ చర్యలు?","జ: పెయింటింగ్, గ్రీజింగ్, గాల్వనైజేషన్, మిశ్రమ లోహాలు."],
+   tipEn:"Roasting has 'O' → Oxygen present! Calcination → Carbonates!",
+   tipTe:"Roasting లో 'O' ఉంది → ఆక్సిజన్ ఉంటుంది!"},
+  {n:12,en:"Carbon and its Compounds",te:"కార్బన్ మరియు దాని సమ్మేళనాలు",marks:"6–8 Marks",
+   formula:"CnH2n+2 (Alkane) | CnH2n (Alkene) | CnH2n-2 (Alkyne)",
+   diag:"carbon",
+   enPts:["Catenation: Self-linking property of carbon forming long chains.","Allotropes: Diamond (hardest), Graphite (conductor), C60 Fullerene.","Esterification: Acid + Alcohol → Sweet-smelling Ester + Water."],
+   tePts:["కాటినేషన్: కార్బన్ పరమాణువులు పొడవైన గొలుసులుగా ఏర్పడే ధర్మం.","రూపాంతరాలు: వజ్రం, గ్రాఫైట్ (విద్యుత్ వాహకం), ఫుల్లరీన్ C60.","ఎస్టరీకరణం: ఆమ్లం + ఆల్కహాల్ → సువాసన గల ఎస్టర్ + నీరు."],
+   enQ:["Q: Explain cleansing action of soap (Micelle).","A: Hydrophobic tail traps oil/dirt; hydrophilic head stays in water.","Q: Write differences between Alkanes, Alkenes, Alkynes.","A: Single bond (CnH2n+2), Double (CnH2n), Triple (CnH2n-2)."],
+   teQ:["ప్ర: సబ్బు శుభ్రపరిచే చర్య (మిసెల్) వివరించండి.","జ: తోక భాగం నూనె/మురికిని పట్టుకుంటుంది; తల భాగం నీటిలో కరుగుతుంది.","ప్ర: ఆల్కేన్, ఆల్కీన్, ఆల్కైన్ సాధారణ సూత్రాలు?","జ: ఏక బంధం CnH2n+2, ద్విబంధం CnH2n, త్రికబంధం CnH2n-2."],
+   tipEn:"A-E-Y order: Alkane (+2), Alkene (0), Alkyne (-2)!",
+   tipTe:"A-E-Y క్రమం: ఆల్కేన్ (+2), ఆల్కీన్ (0), ఆల్కైన్ (-2)!"}
+];
+
+const chSel=document.getElementById('chSel'),medSel=document.getElementById('medSel'),
+      ratioSel=document.getElementById('ratioSel'),spdSel=document.getElementById('spdSel'),
+      ttsSel=document.getElementById('ttsSel'),cv=document.getElementById('cv'),
+      ctx=cv.getContext('2d'),prog=document.getElementById('prog'),
+      st=document.getElementById('st'),waBox=document.getElementById('waBox'),
+      scenePill=document.getElementById('scenePill');
+
+CHAPTERS.forEach((c,i)=>{
+  const o=document.createElement('option');
+  o.value=i; o.textContent=`Ch ${c.n}: ${c.en}`;
+  chSel.appendChild(o);
+});
+
+let playing=false, rafId=null, sceneIdx=0, startT=0, recorder=null, chunks=[];
+const SCENE_DUR = 9000; // 9s per scene x 5 scenes = 45s crisp revision
+
+function getCh(){ return CHAPTERS[+chSel.value]; }
+function getMed(){ return medSel.value; }
+
+function updateSize(){
+  if(ratioSel.value==='9:16'){ cv.width=540; cv.height=960; }
+  else { cv.width=960; cv.height=540; }
+  drawFrame(sceneIdx, 0.5);
+}
+
+function updateWA(){
+  const c=getCh(), m=getMed();
+  waBox.textContent = m==='en'
+    ? `📘 TS SSC Class 10 Physical Science\nChapter ${c.n}: ${c.en} (${c.marks})\n\n✅ Formula: ${c.formula}\n💡 Exam Tip: ${c.tipEn}\n\n— Luckylaxman...✍️`
+    : `📘 TS SSC 10వ తరగతి భౌతిక రసాయన శాస్త్రం\nపాఠం ${c.n}: ${c.te} (${c.marks})\n\n✅ సూత్రం: ${c.formula}\n💡 ఎగ్జామ్ టిప్: ${c.tipTe}\n\n— లక్కీలక్ష్మణ్...✍️`;
+}
+
+function wrapText(text, x, y, maxW, lh){
+  const words=text.split(' '); let line='', cy=y;
+  for(let w of words){
+    const test=line+w+' ';
+    if(ctx.measureText(test).width>maxW && line){
+      ctx.fillText(line.trim(), x, cy); line=w+' '; cy+=lh;
+    } else line=test;
+  }
+  if(line) ctx.fillText(line.trim(), x, cy);
+  return cy+lh;
+}
+
+function drawDiagram(type, cx, cy, t){
+  ctx.save();
+  ctx.strokeStyle='#38bdf8'; ctx.lineWidth=3;
+  if(type==='mirror'||type==='lens'){
+    ctx.beginPath(); ctx.moveTo(cx-160,cy); ctx.lineTo(cx+160,cy); ctx.strokeStyle='#64748b'; ctx.stroke();
+    ctx.beginPath(); ctx.strokeStyle='#38bdf8'; ctx.lineWidth=4;
+    if(type==='mirror') ctx.arc(cx-20,cy,95,-0.7,0.7);
+    else { ctx.ellipse(cx,cy,18,85,0,0,Math.PI*2); }
+    ctx.stroke();
+    const rx = cx-140 + ((t*220)%210);
+    ctx.beginPath(); ctx.strokeStyle='#facc15'; ctx.lineWidth=3;
+    ctx.moveTo(cx-140,cy-45); ctx.lineTo(Math.min(rx,cx+60),cy-45); ctx.stroke();
+    ctx.fillStyle='#22c55e'; ctx.beginPath(); ctx.arc(cx-50,cy,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 16px sans-serif'; ctx.fillText('F',cx-55,cy+24);
+  } else if(type==='atom'||type==='carbon'||type==='bond'){
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(cx,cy,18,0,Math.PI*2); ctx.fill();
+    for(let i=0;i<3;i++){
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(i*Math.PI/3 + t*0.8);
+      ctx.beginPath(); ctx.strokeStyle='#38bdf8'; ctx.ellipse(0,0,95,34,0,0,Math.PI*2); ctx.stroke();
+      const ex=Math.cos(t*3+i)*95, ey=Math.sin(t*3+i)*34;
+      ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(ex,ey,6,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+  } else if(type==='circuit'||type==='magnet'){
+    ctx.strokeStyle='#38bdf8'; ctx.strokeRect(cx-110,cy-50,220,100);
+    ctx.fillStyle='#facc15';
+    const px = cx-110 + ((t*180)%220);
+    ctx.beginPath(); ctx.arc(px,cy-50,7,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#22c55e'; ctx.font='bold 18px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(type==='circuit'?'V = I × R':'N  ⇄  S', cx, cy+6);
+  } else {
+    const colors=['#ef4444','#f97316','#eab308','#22c55e','#3b82f6','#8b5cf6'];
+    colors.forEach((col,i)=>{
+      const h = 40 + Math.sin(t*3+i)*15;
+      ctx.fillStyle=col; ctx.fillRect(cx-120+i*42, cy+40-h, 30, h);
+    });
+  }
+  ctx.restore();
+}
+
+function getNarration(c, m, idx){
+  if(m==='en'){
+    return [
+      `Welcome students! Today we revise Chapter ${c.n}, ${c.en}. This chapter gives ${c.marks} in Telangana SSC Public Exam.`,
+      `Key concepts to remember. ${c.enPts.join(' ')}`,
+      `Most important exam formula. ${c.formula.replace(/\|/g,' and ')}.`,
+      `Repeated public exam questions. ${c.enQ.join(' ')}`,
+      `Quick exam tip for you. ${c.tipEn} All the best for your SSC Public Exams!`
+    ][idx];
+  }
+  return [
+    `విద్యార్థులారా! ఈరోజు మనం పదవ తరగతి పాఠం ${c.n}, ${c.te} గురించి సులభంగా నేర్చుకుందాం. ఇది పబ్లిక్ పరీక్షలో ${c.marks} ఇస్తుంది.`,
+    `ముఖ్యమైన అంశాలు. ${c.tePts.join(' ')}`,
+    `అతి ముఖ్యమైన సూత్రం. ${c.formula}`,
+    `గత పబ్లిక్ పరీక్షల ముఖ్య ప్రశ్నలు. ${c.teQ.join(' ')}`,
+    `ఎగ్జామ్ టిప్. ${c.tipTe} పరీక్షలకు ఆల్ ది బెస్ట్!`
+  ][idx];
+}
+
+function speakScene(idx){
+  if(ttsSel.value!=='on' || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(getNarration(getCh(), getMed(), idx));
+  u.rate = parseFloat(spdSel.value);
+  const lang = getMed()==='en' ? 'en-IN' : 'te-IN';
+  u.lang = lang;
+  const voices = window.speechSynthesis.getVoices();
+  const v = voices.find(x=>x.lang.toLowerCase()===lang.toLowerCase()) ||
+            voices.find(x=>x.lang.toLowerCase().startsWith(lang.slice(0,2)));
+  if(v) u.voice = v;
+  window.speechSynthesis.speak(u);
+}
+
+function drawFrame(idx, t){
+  const W=cv.width, H=cv.height, c=getCh(), m=getMed(), isPort=H>W;
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#0f172a'); g.addColorStop(1,'#1e1b4b');
+  ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+
+  // Header badge
+  ctx.fillStyle='rgba(56,189,248,0.16)';
+  ctx.fillRect(24,24,W-48,50);
+  ctx.fillStyle='#38bdf8'; ctx.font='bold 18px sans-serif'; ctx.textAlign='left';
+  ctx.fillText(`TS SSC 10th PS • CH ${c.n}`, 40, 55);
+  ctx.fillStyle='#facc15'; ctx.textAlign='right';
+  ctx.fillText(c.marks, W-40, 55);
+
+  ctx.textAlign='left';
+  const pad=36, maxW=W-pad*2;
+
+  if(idx===0){
+    ctx.fillStyle='#22c55e'; ctx.font='bold 22px sans-serif';
+    ctx.fillText(m==='en'?'PUBLIC EXAM REVISION':'పబ్లిక్ ఎగ్జామ్ రివిజన్', pad, 130);
+    ctx.fillStyle='#fff'; ctx.font=`bold ${isPort?34:30}px sans-serif`;
+    wrapText(m==='en'?c.en:c.te, pad, 185, maxW, 44);
+    drawDiagram(c.diag, W/2, isPort?520:330, t);
+    ctx.fillStyle='#cbd5e1'; ctx.font='20px sans-serif';
+    ctx.fillText(m==='en'?'Simple Notes for Slow Learners':'వెనుకబడిన విద్యార్థుల కోసం సులభమైన నోట్స్', pad, H-110);
+  } else if(idx===1){
+    ctx.fillStyle='#38bdf8'; ctx.font='bold 24px sans-serif';
+    ctx.fillText(m==='en'?'CORE CONCEPTS':'ముఖ్యమైన అంశాలు', pad, 130);
+    let y=185; ctx.fillStyle='#f8fafc'; ctx.font=`${isPort?22:20}px sans-serif`;
+    (m==='en'?c.enPts:c.tePts).forEach((p,i)=>{
+      y = wrapText(`${i+1}. ${p}`, pad, y, maxW, 32) + 18;
+    });
+    drawDiagram(c.diag, W/2, isPort?710:420, t);
+  } else if(idx===2){
+    ctx.fillStyle='#facc15'; ctx.font='bold 24px sans-serif';
+    ctx.fillText(m==='en'?'MUST-KNOW FORMULA':'అతి ముఖ్యమైన సూత్రం', pad, 140);
+    ctx.fillStyle='rgba(250,204,21,0.12)';
+    ctx.fillRect(pad, 180, maxW, 110);
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=2; ctx.strokeRect(pad, 180, maxW, 110);
+    ctx.fillStyle='#fff'; ctx.font=`bold ${isPort?24:26}px monospace`; ctx.textAlign='center';
+    ctx.fillText(c.formula, W/2, 244);
+    drawDiagram(c.diag, W/2, isPort?560:400, t);
+  } else if(idx===3){
+    ctx.fillStyle='#f43f5e'; ctx.font='bold 24px sans-serif';
+    ctx.fillText(m==='en'?'REPEATED PUBLIC EXAM Q&A':'గత పబ్లిక్ పరీక్షల ప్రశ్నలు', pad, 130);
+    let y=185; ctx.font=`${isPort?21:19}px sans-serif`;
+    (m==='en'?c.enQ:c.teQ).forEach((line,i)=>{
+      ctx.fillStyle = i%2===0 ? '#fde047' : '#e2e8f0';
+      y = wrapText(line, pad, y, maxW, 30) + (i%2===0?6:22);
+    });
+  } else {
+    ctx.fillStyle='#22c55e'; ctx.font='bold 26px sans-serif';
+    ctx.fillText(m==='en'?'MEMORY TRICK & EXAM TIP':'మెమరీ ట్రిక్ & ఎగ్జామ్ టిప్', pad, 150);
+    ctx.fillStyle='rgba(34,197,94,0.14)';
+    ctx.fillRect(pad, 190, maxW, 180);
+    ctx.fillStyle='#fff'; ctx.font=`bold ${isPort?24:22}px sans-serif`;
+    wrapText(m==='en'?c.tipEn:c.tipTe, pad+20, 245, maxW-40, 36);
+    ctx.fillStyle='#38bdf8'; ctx.font='bold 24px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(m==='en'?'All the Best for SSC Exams!':'SSC పబ్లిక్ పరీక్షలకు ఆల్ ది బెస్ట్!', W/2, isPort?540:440);
+  }
+
+  // Persistent Watermark
+  ctx.textAlign='right'; ctx.fillStyle='rgba(248,250,252,0.75)';
+  ctx.font='italic bold 18px sans-serif';
+  ctx.fillText('Luckylaxman...✍️', W-24, H-24);
+  scenePill.textContent = `Scene ${idx+1} / 5`;
+}
+
+function loop(ts){
+  if(!playing) return;
+  if(!startT) startT=ts;
+  const elapsed = ts - startT;
+  const newIdx = Math.min(4, Math.floor(elapsed / SCENE_DUR));
+  if(newIdx !== sceneIdx){ sceneIdx = newIdx; speakScene(sceneIdx); }
+  const total = SCENE_DUR * 5;
+  prog.style.width = Math.min(100, (elapsed/total)*100) + '%';
+  drawFrame(sceneIdx, elapsed/1000);
+  if(elapsed >= total){
+    stopAll();
+    st.textContent = 'Finished! Tap Play to replay or Record Video to download.';
+    return;
+  }
+  rafId = requestAnimationFrame(loop);
+}
+
+function startPlay(){
+  stopAll();
+  playing=true; sceneIdx=0; startT=0;
+  st.textContent = `Playing Chapter ${getCh().n} (${getMed()==='en'?'Indian English':'Telugu'} Voice)...`;
+  speakScene(0);
+  rafId = requestAnimationFrame(loop);
+}
+
+function stopAll(){
+  playing=false;
+  if(rafId) cancelAnimationFrame(rafId);
+  if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  if(recorder && recorder.state==='recording') recorder.stop();
+}
+
+document.getElementById('playBtn').onclick = startPlay;
+document.getElementById('stopBtn').onclick = ()=>{ stopAll(); st.textContent='Stopped.'; };
+document.getElementById('recBtn').onclick = ()=>{
+  if(!cv.captureStream || !window.MediaRecorder){ alert('Recording not supported on this browser.'); return; }
+  chunks=[];
+  const stream = cv.captureStream(30);
+  recorder = new MediaRecorder(stream, {mimeType:'video/webm'});
+  recorder.ondataavailable = e=>{ if(e.data.size) chunks.push(e.data); };
+  recorder.onstop = ()=>{
+    const blob = new Blob(chunks, {type:'video/webm'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `TS_SSC_PS_Ch${getCh().n}_${getMed()}.webm`;
+    a.click();
+    st.textContent = 'Video downloaded!';
+  };
+  recorder.start();
+  startPlay();
+  st.textContent = 'Recording video (45s)... please wait until finished.';
+};
+document.getElementById('waBtn').onclick = ()=>{
+  navigator.clipboard?.writeText(waBox.textContent);
+  st.textContent = 'WhatsApp notes copied!';
+};
+
+[chSel, medSel, ratioSel].forEach(el=>el.onchange=()=>{ stopAll(); updateWA(); updateSize(); });
+if('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = ()=>{};
+updateWA(); updateSize();
+</script>
+</body>
+</html>
