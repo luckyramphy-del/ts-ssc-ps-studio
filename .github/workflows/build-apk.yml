@@ -17,8 +17,12 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - run: npm install
       - run: npm install --legacy-peer-deps
+      - run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
       - working-directory: android
         run: |
           chmod +x gradlew
