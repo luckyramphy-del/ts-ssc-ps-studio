@@ -312,19 +312,32 @@ function getNarration(c, m, idx){
   ][idx];
 }
 
-function speakScene(idx){
-  if(ttsSel.value!=='on' || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(getNarration(getCh(), getMed(), idx));
-  u.rate = parseFloat(spdSel.value);
+async function speakScene(idx){
+  if(ttsSel.value!=='on') return;
+  const text = getNarration(getCh(), getMed(), idx);
   const lang = getMed()==='en' ? 'en-IN' : 'te-IN';
-  u.lang = lang;
+  const rate = parseFloat(spdSel.value);
+  const nativeTTS = window.Capacitor?.Plugins?.TextToSpeech;
+
+  if(nativeTTS){
+    try {
+      await nativeTTS.stop();
+      await nativeTTS.speak({ text, lang, rate, pitch: 1.0, volume: 1.0 });
+    } catch(e) { console.error(e); }
+    return;
+  }
+
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = rate; u.lang = lang;
   const voices = window.speechSynthesis.getVoices();
   const v = voices.find(x=>x.lang.toLowerCase()===lang.toLowerCase()) ||
             voices.find(x=>x.lang.toLowerCase().startsWith(lang.slice(0,2)));
   if(v) u.voice = v;
   window.speechSynthesis.speak(u);
 }
+
 
 function drawFrame(idx, t){
   const W=cv.width, H=cv.height, c=getCh(), m=getMed(), isPort=H>W;
@@ -422,9 +435,11 @@ function startPlay(){
 function stopAll(){
   playing=false;
   if(rafId) cancelAnimationFrame(rafId);
+  if(window.Capacitor?.Plugins?.TextToSpeech) window.Capacitor.Plugins.TextToSpeech.stop();
   if('speechSynthesis' in window) window.speechSynthesis.cancel();
   if(recorder && recorder.state==='recording') recorder.stop();
 }
+
 
 document.getElementById('playBtn').onclick = startPlay;
 document.getElementById('stopBtn').onclick = ()=>{ stopAll(); st.textContent='Stopped.'; };
