@@ -50,7 +50,7 @@
   <div class="card">
     <div class="title-row">
       <h1>TS SSC Physical Science</h1>
-      <span class="badge">FINAL v4</span>
+      <span class="badge">FINAL v4.1</span>
     </div>
     <div class="sub">Stylish Watermark • Custom &amp; Google AI Studio Voiceover</div>
 
@@ -671,35 +671,52 @@ function pcmBase64ToWavUrl(b64){
   return URL.createObjectURL(new Blob([buf], {type:'audio/wav'}));
 }
 
-// Google AI Studio (Gemini 2.5 Flash TTS) Generator
+// Clean math symbols so Gemini TTS never returns empty audio
+function cleanForTTS(t){
+  return t.replace(/\|/g, ', ').replace(/→/g, ' gives ').replace(/\n+/g, '. ').replace(/1\/f/g, '1 by f').replace(/1\/u/g, '1 by u').replace(/1\/v/g, '1 by v');
+}
+
+// Google AI Studio (Gemini TTS) Generator with automatic model fallback
 document.getElementById('genAiBtn').onclick = async ()=>{
   const key = apiKeyInput.value.trim();
   if(!key){ alert('Please paste your Google AI Studio API key first!'); return; }
-  const fullText = scriptBox.value.trim();
+  const fullText = cleanForTTS(scriptBox.value.trim());
   const voiceName = aiVoiceSel.value;
+  const models = ['gemini-3.8-flash-lite-tts', 'gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts'];
   aiInfo.textContent = 'Generating Google AI Studio voiceover... please wait...';
-  try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(key)}`, {
-      method: 'POST',
-      headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: `Read clearly in an encouraging Indian classroom teacher tone for Class 10 students:\n\n${fullText}` }] }],
-        generationConfig: {
-          responseModalities: ['AUDIO'],
-          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
-        }
-      })
-    });
-    const data = await res.json();
-    const audioPart = data?.candidates?.[0]?.content?.parts?.find(p=>p.inlineData?.data);
-    if(!audioPart) throw new Error(data?.error?.message || 'No audio returned');
-    customAudio.src = pcmBase64ToWavUrl(audioPart.inlineData.data);
-    hasCustomAudio = true;
-    aiInfo.textContent = `✅ Google AI Studio Voice (${voiceName}) ready! Tap ▶ Play.`;
-    st.textContent = 'Google AI Studio voiceover loaded! Tap ▶ Play.';
-  } catch(e){
-    aiInfo.textContent = '❌ Error: ' + e.message;
+  let lastErr = 'No audio returned';
+  for(const model of models){
+    try {
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: fullText }] }],
+          generationConfig: {
+            temperature: 1.0,
+            responseModalities: ['AUDIO'],
+            speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
+          }
+        })
+      });
+      const data = await res.json();
+      if(data?.error?.message){ lastErr = `${model}: ${data.error.message}`; continue; }
+      const audioPart = data?.candidates?.[0]?.content?.parts?.find(p=>p.inlineData?.data);
+      if(!audioPart){
+        const reason = data?.candidates?.[0]?.finishReason || 'empty response';
+        lastErr = `${model} (${reason})`;
+        continue;
+      }
+      customAudio.src = pcmBase64ToWavUrl(audioPart.inlineData.data);
+      hasCustomAudio = true;
+      aiInfo.textContent = `✅ Google AI Studio Voice (${voiceName} • ${model}) ready! Tap ▶ Play.`;
+      st.textContent = 'Google AI Studio voiceover loaded! Tap ▶ Play.';
+      return;
+    } catch(e){
+      lastErr = e.message;
+    }
   }
+  aiInfo.textContent = '❌ Error: ' + lastErr;
 };
 
 audioFile.onchange = e=>{
