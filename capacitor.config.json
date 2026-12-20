@@ -1,0 +1,8 @@
+{
+  "appId": "com.luckylaxman.tssscpsstudio",
+  "appName": "TS SSC PS Studio",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true
+  }
+}
