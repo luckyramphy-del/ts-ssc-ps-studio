@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>TS SSC PS Exam Video Studio v4 — Luckylaxman</title>
+<title>TS SSC PS Exam Video Studio v5 — Luckylaxman</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   body{background:#090d16;color:#f8fafc;min-height:100vh;padding:10px}
@@ -12,7 +12,7 @@
   .card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   .title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
   h1{font-size:1.08rem;color:#38bdf8;letter-spacing:.2px}
-  .badge{font-size:.68rem;background:rgba(250,204,21,.16);color:#facc15;border:1px solid rgba(250,204,21,.4);padding:3px 8px;border-radius:99px;font-weight:700}
+  .badge{font-size:.68rem;background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.45);padding:3px 8px;border-radius:99px;font-weight:700}
   .sub{font-size:.78rem;color:#94a3b8;margin:4px 0 10px}
   label{display:block;font-size:.74rem;color:#cbd5e1;margin:8px 0 4px;font-weight:600}
   select,button,input,textarea{width:100%;padding:9px 11px;border-radius:10px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:.86rem;outline:none}
@@ -50,9 +50,9 @@
   <div class="card">
     <div class="title-row">
       <h1>TS SSC Physical Science</h1>
-      <span class="badge">FINAL v4.1</span>
+      <span class="badge">FINAL v5</span>
     </div>
-    <div class="sub">Stylish Watermark • Custom &amp; Google AI Studio Voiceover</div>
+    <div class="sub">Full-Length Lessons • Text-Matched Live Animations</div>
 
     <label>Select Chapter (TS SCERT Class 10)</label>
     <select id="chSel"></select>
@@ -105,14 +105,12 @@
         <option value="aistudio">3. Google AI Studio (Gemini TTS API)</option>
       </select>
 
-      <!-- Custom Audio Upload -->
       <div id="customBox" class="hidden" style="margin-top:8px">
         <label>Choose Audio File (Your Recording / AI Studio MP3)</label>
         <input type="file" id="audioFile" accept="audio/*">
         <div class="tiny" id="audioInfo">No audio file loaded yet.</div>
       </div>
 
-      <!-- Google AI Studio Direct TTS -->
       <div id="aiStudioBox" class="hidden" style="margin-top:8px">
         <label>Google AI Studio API Key (Saved on device)</label>
         <input type="password" id="apiKeyInput" placeholder="Paste AIza... key from aistudio.google.com">
@@ -151,131 +149,394 @@
       <button class="btn btn-dl" id="snapBtn">🖼 Save Slide PNG</button>
     </div>
 
-    <label style="margin-top:10px">Jump to Scene</label>
+    <label style="margin-top:10px">Jump to Section</label>
     <div class="scene-tabs" id="sceneTabs">
       <button class="stab active" data-s="0">1.Intro</button>
-      <button class="stab" data-s="1">2.Notes</button>
+      <button class="stab" data-s="1">2.Topics</button>
       <button class="stab" data-s="2">3.Formula</button>
       <button class="stab" data-s="3">4.Exam Q</button>
       <button class="stab" data-s="4">5.Tip</button>
     </div>
 
-    <!-- VOICEOVER SCRIPT TEXT BOX -->
     <div class="panel">
       <div class="panel-title">
-        <span>📝 Voiceover Script Text</span>
+        <span>📝 Full Voiceover Script</span>
         <button class="btn btn-nav" id="copyScriptBtn" style="width:auto;padding:4px 10px;font-size:.72rem">📋 Copy Script</button>
       </div>
       <textarea id="scriptBox" readonly></textarea>
-      <div class="tiny">Copy this script to record your own voice or paste into Google AI Studio!</div>
+      <div class="tiny">Full-length lesson script (~2–3 min) ready for recording or AI Studio!</div>
     </div>
   </div>
 
   <div class="card stage" id="stageBox">
     <canvas id="cv" width="540" height="960"></canvas>
     <div class="bar"><div class="fill" id="prog"></div></div>
-    <div class="status" id="st">Ready — Tap ▶ Play! Signature Luckylaxman...✍️ highlighted throughout.</div>
+    <div class="status" id="st">Ready — Every topic now has its own matching live animation!</div>
   </div>
 </div>
 
 <audio id="customAudio" preload="auto"></audio>
 
 <script>
+// FULL-LENGTH 12 CHAPTERS WITH TOPIC-BY-TOPIC MATCHED ANIMATIONS
 const CHAPTERS = [
   {n:1,en:"Reflection of Light at Curved Surfaces",te:"వక్రతలాల వద్ద కాంతి పరావర్తనం",marks:"6–8 Marks",
-   formula:"1/f = 1/u + 1/v  |  m = -v/u", diag:"mirror",
-   enPts:["Concave mirror converges light; used in headlights & dentist mirrors.","Convex mirror always gives virtual, erect, diminished image (rear-view).","Sign Convention: Distances opposite to incident light are negative."],
-   tePts:["పుటాకార దర్పణం కాంతిని కేంద్రీకరిస్తుంది (హెడ్‌లైట్లు, డెంటిస్ట్).","కుంభాకార దర్పణం ఎల్లప్పుడూ చిన్నదైన నిటారు ప్రతిబింబాన్ని ఇస్తుంది.","సంజ్ఞా సంప్రదాయం: పతన కిరణానికి వ్యతిరేక దిశలో దూరాలు రుణాత్మకం."],
-   enQ:["Q: State mirror formula & magnification.","A: 1/f = 1/u + 1/v; m = hi/ho = -v/u.","Q: Uses of concave & convex mirrors?","A: Concave: torches, solar cookers. Convex: vehicle rear-view."],
-   teQ:["ప్ర: దర్పణ సూత్రం & ఆవర్ధనం రాయండి.","జ: 1/f = 1/u + 1/v; m = -v/u.","ప్ర: పుటాకార, కుంభాకార దర్పణాల ఉపయోగాలు?","జ: పుటాకార: టార్చ్, సోలార్ కుక్కర్. కుంభాకార: రియర్ వ్యూ మిర్రర్."],
+   formula:"1/f = 1/u + 1/v  |  m = -v/u  |  R = 2f", introAnim:"concave",
+   topics:[
+     {anim:"concave", enT:"Concave Mirror (Converging)", teT:"పుటాకార దర్పణం (కేంద్రీకరణ)",
+      en:"Parallel rays hit a concave mirror and meet at the principal focus F. It forms real inverted images, except when object is between P and F.",
+      te:"సమాంతర కాంతి కిరణాలు పుటాకార దర్పణాన్ని తాకి నాభి F వద్ద కలుస్తాయి. ఇది ఎక్కువగా నిజ, తలకిందుల ప్రతిబింబాలను ఇస్తుంది."},
+     {anim:"convex", enT:"Convex Mirror (Diverging)", teT:"కుంభాకార దర్పణం (వికేంద్రీకరణ)",
+      en:"A convex mirror diverges light rays. It always forms a virtual, erect, and diminished image, giving a wide field of view.",
+      te:"కుంభాకార దర్పణం కాంతి కిరణాలను వికేంద్రీకరిస్తుంది. ఇది ఎల్లప్పుడూ చిన్నదైన, నిటారు, మిథ్యా ప్రతిబింబాన్ని ఇస్తుంది."},
+     {anim:"sign", enT:"Sign Convention Rules", teT:"సంజ్ఞా సంప్రదాయ నియమాలు",
+      en:"Measure all distances from Pole P. Distances opposite to incident light are negative, and along incident light are positive.",
+      te:"అన్ని దూరాలను ధ్రువం P నుండి కొలవాలి. పతన కిరణానికి వ్యతిరేక దిశలో రుణాత్మకం, అదే దిశలో ధనాత్మకం."},
+     {anim:"uses_mirror", enT:"Daily Life Uses", teT:"నిత్యజీవిత ఉపయోగాలు",
+      en:"Concave mirrors are used in car headlights, torches, dentist mirrors, and solar cookers. Convex mirrors are used as vehicle rear-view mirrors.",
+      te:"పుటాకార దర్పణాలను హెడ్‌లైట్లు, డెంటిస్ట్, సోలార్ కుక్కర్లలో వాడతారు. కుంభాకార దర్పణాన్ని వాహనాల రియర్ వ్యూ మిర్రర్‌గా వాడతారు."},
+     {anim:"concave", enT:"Magnification (m)", teT:"ఆవర్ధనం (m)",
+      en:"Magnification m = hi / ho = -v / u. Negative m means real inverted image; positive m means virtual erect image.",
+      te:"ఆవర్ధనం m = hi / ho = -v / u. m రుణాత్మకమైతే నిజ ప్రతిబింబం, ధనాత్మకమైతే మిథ్యా ప్రతిబింబం."}
+   ],
+   qa:[
+     {anim:"concave", enQ:"Q: State mirror formula & magnification.", enA:"A: 1/f = 1/u + 1/v and m = hi/ho = -v/u.",
+      teQ:"ప్ర: దర్పణ సూత్రం మరియు ఆవర్ధనం రాయండి.", teA:"జ: 1/f = 1/u + 1/v మరియు m = hi/ho = -v/u."},
+     {anim:"convex", enQ:"Q: Why is convex mirror used as rear-view mirror?", enA:"A: It always gives an erect, diminished image with a wider view of traffic.",
+      teQ:"ప్ర: వాహనాలలో కుంభాకార దర్పణాన్ని ఎందుకు వాడతారు?", teA:"జ: ఇది ఎల్లప్పుడూ నిటారు, చిన్న ప్రతిబింబాన్ని ఇచ్చి వెనుక ట్రాఫిక్ ఎక్కువగా చూపిస్తుంది."},
+     {anim:"sign", enQ:"Q: Find focal length if radius of curvature R = 20 cm.", enA:"A: f = R / 2 = 20 / 2 = 10 cm.",
+      teQ:"ప్ర: వక్రతా వ్యాసార్థం R = 20 సెం.మీ అయితే నాభ్యంతరం ఎంత?", teA:"జ: f = R / 2 = 20 / 2 = 10 సెం.మీ."}
+   ],
    tipEn:"Remember: Concave f is NEGATIVE (-), Convex f is POSITIVE (+).",
    tipTe:"గుర్తుంచుకోండి: పుటాకార f రుణాత్మకం (-), కుంభాకార f ధనాత్మకం (+)."},
+
   {n:2,en:"Chemical Equations",te:"రసాయన సమీకరణాలు",marks:"4–6 Marks",
-   formula:"2Mg + O2 → 2MgO  |  CaO + H2O → Ca(OH)2", diag:"chem",
-   enPts:["Balanced equation has equal atoms on LHS and RHS (Conservation of Mass).","Exothermic releases heat (respiration); Endothermic absorbs heat.","Four types: Combination, Decomposition, Displacement, Double Displacement."],
-   tePts:["తుల్య సమీకరణంలో ఇరువైపులా పరమాణువుల సంఖ్య సమానం.","ఉష్ణమోచక చర్య ఉష్ణాన్ని విడుదల చేస్తుంది; ఉష్ణగ్రాహక చర్య గ్రహిస్తుంది.","4 రకాలు: సంయోగం, వియోగం, స్థానభ్రంశం, ద్వంద్వ వియోగం."],
-   enQ:["Q: Why should we balance a chemical equation?","A: To obey Law of Conservation of Mass.","Q: Balance: Fe + H2O → Fe3O4 + H2","A: 3Fe + 4H2O → Fe3O4 + 4H2"],
-   teQ:["ప్ర: రసాయన సమీకరణాన్ని ఎందుకు తుల్యం చేయాలి?","జ: ద్రవ్యరాశి నిత్యత్వ నియమం పాటించడానికి.","ప్ర: తుల్యం చేయండి: Fe + H2O → Fe3O4 + H2","జ: 3Fe + 4H2O → Fe3O4 + 4H2"],
-   tipEn:"Always balance Metals first, then Non-metals, then H and O last!",
+   formula:"2Mg + O2 → 2MgO  |  CaO + H2O → Ca(OH)2", introAnim:"balance",
+   topics:[
+     {anim:"balance", enT:"Balancing & Conservation of Mass", teT:"సమీకరణ తుల్యం & ద్రవ్యరాశి నిత్యత్వం",
+      en:"A balanced chemical equation has equal number of atoms of each element on LHS and RHS, obeying Law of Conservation of Mass.",
+      te:"తుల్య రసాయన సమీకరణంలో ఇరువైపులా ప్రతి మూలక పరమాణువుల సంఖ్య సమానంగా ఉండి ద్రవ్యరాశి నిత్యత్వ నియమాన్ని పాటిస్తుంది."},
+     {anim:"exo_endo", enT:"Exothermic vs Endothermic", teT:"ఉష్ణమోచక & ఉష్ణగ్రాహక చర్యలు",
+      en:"Exothermic reactions release heat, like burning and respiration. Endothermic reactions absorb heat, like melting and photosynthesis.",
+      te:"ఉష్ణమోచక చర్యలు ఉష్ణాన్ని విడుదల చేస్తాయి (శ్వాసక్రియ). ఉష్ణగ్రాహక చర్యలు ఉష్ణాన్ని గ్రహిస్తాయి (కిరణజన్య సంయోగక్రియ)."},
+     {anim:"chem_types", enT:"Combination & Decomposition", teT:"సంయోగం & వియోగం చర్యలు",
+      en:"In Combination, two substances join to form one: CaO + H2O gives Ca(OH)2. In Decomposition, one breaks into many.",
+      te:"సంయోగంలో రెండు పదార్థాలు కలిసి ఒకటిగా మారతాయి. వియోగంలో ఒక పదార్థం రెండు లేదా అంతకంటే ఎక్కువగా విడిపోతుంది."},
+     {anim:"chem_types", enT:"Displacement & Double Displacement", teT:"స్థానభ్రంశం & ద్వంద్వ వియోగం",
+      en:"More reactive metal displaces less reactive metal: Zn + 2HCl gives ZnCl2 + H2. Double displacement exchanges ions forming precipitates.",
+      te:"అధిక చర్యాశీల లోహం తక్కువ చర్యాశీల లోహాన్ని స్థానభ్రంశం చేస్తుంది. ద్వంద్వ వియోగంలో అయాన్ల మార్పిడి జరుగుతుంది."},
+     {anim:"balance", enT:"Corrosion & Rancidity", teT:"క్షయం & ముక్కిపోవడం",
+      en:"Rusting of iron is corrosion. Oxidation of fats in food causes rancidity, prevented by flushing chips packets with Nitrogen gas.",
+      te:"ఇనుము తుప్పు పట్టడం క్షయం. ఆహారంలోని కొవ్వులు ఆక్సీకరణం చెందడాన్ని నైట్రోజన్ వాయువుతో నివారిస్తారు."}
+   ],
+   qa:[
+     {anim:"balance", enQ:"Q: Why should we balance a chemical equation?", enA:"A: To obey the Law of Conservation of Mass: atoms are neither created nor destroyed.",
+      teQ:"ప్ర: రసాయన సమీకరణాన్ని ఎందుకు తుల్యం చేయాలి?", teA:"జ: ద్రవ్యరాశి నిత్యత్వ నియమాన్ని పాటించడానికి."},
+     {anim:"chem_types", enQ:"Q: Balance: Fe + H2O → Fe3O4 + H2", enA:"A: 3Fe + 4H2O → Fe3O4 + 4H2.",
+      teQ:"ప్ర: తుల్యం చేయండి: Fe + H2O → Fe3O4 + H2", teA:"జ: 3Fe + 4H2O → Fe3O4 + 4H2."},
+     {anim:"exo_endo", enQ:"Q: Why is respiration an exothermic reaction?", enA:"A: Glucose reacts with oxygen in cells to release energy and heat.",
+      teQ:"ప్ర: శ్వాసక్రియ ఉష్ణమోచక చర్య ఎందుకు?", teA:"జ: కణాలలో గ్లూకోజ్ ఆక్సిజన్‌తో చర్య జరిపి శక్తిని, ఉష్ణాన్ని విడుదల చేస్తుంది."}
+   ],
+   tipEn:"Always balance Metals first, then Non-metals, then Hydrogen and Oxygen last!",
    tipTe:"ముందు లోహాలు, తర్వాత అలోహాలు, చివరగా H మరియు O తుల్యం చేయండి!"},
+
   {n:3,en:"Acids, Bases and Salts",te:"ఆమ్లాలు, క్షారాలు మరియు లవణాలు",marks:"6–8 Marks",
-   formula:"Acid + Base → Salt + Water  |  pH < 7 Acid", diag:"ph",
-   enPts:["pH Scale (0–14): <7 Acidic, =7 Neutral, >7 Basic.","Baking Soda: NaHCO3 | Washing Soda: Na2CO3.10H2O","Bleaching Powder: CaOCl2 | Plaster of Paris: CaSO4.1/2H2O"],
-   tePts:["pH స్కేల్ (0–14): <7 ఆమ్లం, =7 తటస్థం, >7 క్షారం.","బేకింగ్ సోడా: NaHCO3 | వాషింగ్ సోడా: Na2CO3.10H2O","బ్లీచింగ్ పౌడర్: CaOCl2 | ప్లాస్టర్ ఆఫ్ పారిస్: CaSO4.1/2H2O"],
-   enQ:["Q: Why does tooth decay start when pH < 5.5?","A: Bacteria produce acid that corrodes enamel.","Q: Write 2 uses of Plaster of Paris.","A: Setting fractured bones, making toys & smooth walls."],
-   teQ:["ప్ర: pH 5.5 కంటే తగ్గితే దంతక్షయం ఎందుకు వస్తుంది?","జ: బాక్టీరియా విడుదల చేసే ఆమ్లం ఎనామిల్‌ను నాశనం చేస్తుంది.","ప్ర: ప్లాస్టర్ ఆఫ్ పారిస్ ఉపయోగాలు?","జ: విరిగిన ఎముకల కట్టుకు, బొమ్మల తయారీకి."],
-   tipEn:"ABR Trick: Acid turns Blue litmus Red!",
+   formula:"Acid + Base → Salt + Water  |  pH < 7 Acid", introAnim:"ph",
+   topics:[
+     {anim:"litmus", enT:"Indicators & Litmus Test", teT:"సూచికలు & లిట్మస్ పరీక్ష",
+      en:"Acids are sour and turn Blue litmus Red. Bases are bitter, soapy, and turn Red litmus Blue. Phenolphthalein turns pink in base.",
+      te:"ఆమ్లాలు పుల్లగా ఉండి నీలి లిట్మస్‌ను ఎరుపుగా, క్షారాలు ఎరుపు లిట్మస్‌ను నీలంగా మారుస్తాయి."},
+     {anim:"ph", enT:"pH Scale (0 to 14)", teT:"pH స్కేల్ (0 నుండి 14)",
+      en:"pH less than 7 is Acidic, equal to 7 is Neutral like pure water, and greater than 7 is Basic. Tooth decay starts below pH 5.5.",
+      te:"pH 7 కంటే తక్కువైతే ఆమ్లం, 7 అయితే తటస్థం, 7 కంటే ఎక్కువైతే క్షారం. pH 5.5 కంటే తగ్గితే దంతక్షయం వస్తుంది."},
+     {anim:"exo_endo", enT:"Neutralization Reaction", teT:"తటస్థీకరణ చర్య",
+      en:"Acid reacts with Base to produce Salt and Water: HCl + NaOH gives NaCl + H2O. Antacids neutralize excess stomach acid.",
+      te:"ఆమ్లం క్షారంతో చర్య జరిపి లవణం మరియు నీటిని ఏర్పరుస్తుంది: HCl + NaOH → NaCl + H2O."},
+     {anim:"salts", enT:"Baking Soda & Washing Soda", teT:"బేకింగ్ సోడా & వాషింగ్ సోడా",
+      en:"Baking Soda (NaHCO3) makes cakes soft and acts as antacid. Washing Soda (Na2CO3.10H2O) removes permanent hardness of water.",
+      te:"బేకింగ్ సోడా (NaHCO3) వంటలో, యాంటాసిడ్‌గా వాడతారు. వాషింగ్ సోడా (Na2CO3.10H2O) నీటి కాఠిన్యాన్ని తొలగిస్తుంది."},
+     {anim:"salts", enT:"Bleaching Powder & Plaster of Paris", teT:"బ్లీచింగ్ పౌడర్ & ప్లాస్టర్ ఆఫ్ పారిస్",
+      en:"Bleaching powder (CaOCl2) disinfects drinking water. Plaster of Paris (CaSO4.1/2H2O) sets fractured bones and makes toys.",
+      te:"బ్లీచింగ్ పౌడర్ (CaOCl2) తాగునీటి శుద్ధికి, ప్లాస్టర్ ఆఫ్ పారిస్ (CaSO4.1/2H2O) విరిగిన ఎముకల కట్టుకు వాడతారు."}
+   ],
+   qa:[
+     {anim:"ph", enQ:"Q: Why does tooth decay start when mouth pH < 5.5?", enA:"A: Mouth bacteria produce acid that corrodes calcium phosphate enamel.",
+      teQ:"ప్ర: నోటి pH 5.5 కంటే తగ్గితే దంతక్షయం ఎందుకు వస్తుంది?", teA:"జ: బాక్టీరియా విడుదల చేసే ఆమ్లం దంతాల ఎనామిల్‌ను నాశనం చేస్తుంది."},
+     {anim:"salts", enQ:"Q: Write 2 uses of Plaster of Paris.", enA:"A: Setting fractured bones and making statues, toys & smooth walls.",
+      teQ:"ప్ర: ప్లాస్టర్ ఆఫ్ పారిస్ రెండు ఉపయోగాలు రాయండి.", teA:"జ: విరిగిన ఎముకలకు కట్టు కట్టడానికి, బొమ్మలు మరియు గోడల నునుపుకు."},
+     {anim:"litmus", enQ:"Q: Why should acid be added to water, not water to acid?", enA:"A: Dilution is highly exothermic; adding water to acid can splash and cause burns.",
+      teQ:"ప్ర: నీటిలో ఆమ్లాన్ని ఎందుకు కలపాలి?", teA:"జ: ఇది అత్యధిక ఉష్ణమోచక చర్య; ఆమ్లంలో నీరు పోస్తే చిమ్మి గాయాలవుతాయి."}
+   ],
+   tipEn:"ABR Trick: Acid turns Blue litmus Red! Keep POP dry so it doesn't turn into Gypsum.",
    tipTe:"ABR ట్రిక్: ఆమ్లం నీలి లిట్మస్‌ను ఎరుపుగా మారుస్తుంది!"},
+
   {n:4,en:"Refraction of Light at Curved Surfaces",te:"వక్రతలాల వద్ద కాంతి వక్రీభవనం",marks:"6–8 Marks",
-   formula:"1/f = 1/v - 1/u  |  1/f = (n-1)(1/R1 - 1/R2)", diag:"lens",
-   enPts:["Convex lens is converging; Concave lens is diverging.","Lens formula has MINUS sign: 1/f = 1/v - 1/u.","Power of lens P = 1/f (in meters), unit is Dioptre (D)."],
-   tePts:["కుంభాకార కటకం కాంతిని కేంద్రీకరిస్తుంది; పుటాకార కటకం వికేంద్రీకరిస్తుంది.","కటక సూత్రంలో మైనస్ (-) ఉంటుంది: 1/f = 1/v - 1/u.","కటక సామర్థ్యం P = 1/f (మీటర్లలో), ప్రమాణం డయాప్టర్ (D)."],
-   enQ:["Q: Write Lens Maker's Formula.","A: 1/f = (n-1)(1/R1 - 1/R2).","Q: Image when object is between F and O of convex lens?","A: Virtual, erect, and magnified image."],
-   teQ:["ప్ర: కటక తయారీ సూత్రం రాయండి.","జ: 1/f = (n-1)(1/R1 - 1/R2).","ప్ర: కుంభాకార కటకంలో F, O మధ్య వస్తువు ఉంటే?","జ: మిథ్యా, నిటారు, పెద్ద ప్రతిబింబం ఏర్పడుతుంది."],
+   formula:"1/f = 1/v - 1/u  |  1/f = (n-1)(1/R1 - 1/R2)", introAnim:"lens",
+   topics:[
+     {anim:"lens", enT:"Convex Lens (Converging)", teT:"కుంభాకార కటకం (కేంద్రీకరణ)",
+      en:"A bi-convex lens is thick at the middle and converges parallel light rays to its focus F. Used in magnifying glasses and cameras.",
+      te:"కుంభాకార కటకం మధ్యలో మందంగా ఉండి సమాంతర కిరణాలను నాభి F వద్ద కేంద్రీకరిస్తుంది."},
+     {anim:"concave_lens", enT:"Concave Lens (Diverging)", teT:"పుటాకార కటకం (వికేంద్రీకరణ)",
+      en:"A bi-concave lens is thin at the middle and diverges light rays. It always forms a virtual, erect, and diminished image.",
+      te:"పుటాకార కటకం మధ్యలో సన్నగా ఉండి కిరణాలను వికేంద్రీకరిస్తుంది. ఇది ఎల్లప్పుడూ చిన్నదైన నిటారు ప్రతిబింబాన్ని ఇస్తుంది."},
+     {anim:"lens", enT:"Lens Formula & Sign", teT:"కటక సూత్రం",
+      en:"Lens formula is 1/f = 1/v - 1/u. Notice the MINUS sign here, unlike mirror formula which has a PLUS sign.",
+      te:"కటక సూత్రం 1/f = 1/v - 1/u. దర్పణ సూత్రంలో (+) ఉంటే, కటక సూత్రంలో (-) ఉంటుంది."},
+     {anim:"lens", enT:"Lens Maker's Formula", teT:"కటక తయారీ సూత్రం",
+      en:"1/f = (n - 1)(1/R1 - 1/R2). Focal length depends on refractive index n of the surrounding medium and radii R1, R2.",
+      te:"1/f = (n - 1)(1/R1 - 1/R2). కటక నాభ్యంతరం చుట్టూ ఉన్న యానకం వక్రీభవన గుణకంపై ఆధారపడుతుంది."},
+     {anim:"uses_mirror", enT:"Power of a Lens (P)", teT:"కటక సామర్థ్యం (P)",
+      en:"Power P = 1 / f (in meters) or 100 / f (in cm). SI unit is Dioptre (D). Convex lens has positive power; concave has negative.",
+      te:"కటక సామర్థ్యం P = 1 / f (మీటర్లలో). ప్రమాణం డయాప్టర్ (D). కుంభాకార కటకానికి (+), పుటాకార కటకానికి (-) ఉంటుంది."}
+   ],
+   qa:[
+     {anim:"lens", enQ:"Q: Write Lens Maker's Formula.", enA:"A: 1/f = (n - 1)(1/R1 - 1/R2).",
+      teQ:"ప్ర: కటక తయారీ సూత్రం రాయండి.", teA:"జ: 1/f = (n - 1)(1/R1 - 1/R2)."},
+     {anim:"lens", enQ:"Q: Image when object is between F and O of convex lens?", enA:"A: Virtual, erect, and magnified image on the same side (Magnifying glass).",
+      teQ:"ప్ర: కుంభాకార కటకంలో F, O మధ్య వస్తువు ఉంటే ప్రతిబింబం ఎలా ఉంటుంది?", teA:"జ: మిథ్యా, నిటారు, పెద్ద ప్రతిబింబం (భూతద్దంలా పనిచేస్తుంది)."},
+     {anim:"concave_lens", enQ:"Q: Does focal length of a lens change in water?", enA:"A: Yes! Focal length increases in water because relative refractive index decreases.",
+      teQ:"ప్ర: నీటిలో ముంచితే కటక నాభ్యంతరం మారుతుందా?", teA:"జ: అవును, నీటిలో కటక నాభ్యంతరం పెరుగుతుంది."}
+   ],
    tipEn:"Mirror has PLUS (+), Lens has MINUS (-) in the formula!",
    tipTe:"దర్పణ సూత్రంలో (+), కటక సూత్రంలో (-) గుర్తు ఉంటుంది!"},
+
   {n:5,en:"Human Eye and Colourful World",te:"మానవ నేత్రం మరియు రంగుల ప్రపంచం",marks:"6–8 Marks",
-   formula:"Least distance = 25 cm  |  VIBGYOR", diag:"eye",
-   enPts:["Myopia (near-sighted): image before retina → Concave lens.","Hypermetropia (far-sighted): image behind retina → Convex lens.","Blue sky is due to Scattering of light by N2 & O2 molecules."],
-   tePts:["హ్రస్వదృష్టి (Myopia): దూరపు వస్తువులు కనిపించవు → పుటాకార కటకం.","దీర్ఘదృష్టి (Hypermetropia): దగ్గరి వస్తువులు కనిపించవు → కుంభాకార కటకం.","ఆకాశం నీలంగా కనిపించడానికి కారణం కాంతి పరిక్షేపణం."],
-   enQ:["Q: How are Myopia and Hypermetropia corrected?","A: Myopia → Bi-concave lens; Hypermetropia → Bi-convex lens.","Q: Why does the sky appear blue?","A: N2 & O2 scatter short-wavelength blue light strongly."],
-   teQ:["ప్ర: హ్రస్వదృష్టి, దీర్ఘదృష్టి సవరణ ఎలా?","జ: హ్రస్వదృష్టి → పుటాకార కటకం; దీర్ఘదృష్టి → కుంభాకార కటకం.","ప్ర: ఆకాశం నీలంగా ఎందుకు కనిపిస్తుంది?","జ: N2, O2 అణువులు నీలి కాంతిని ఎక్కువగా పరిక్షేపణం చేస్తాయి."],
+   formula:"Least distance = 25 cm  |  VIBGYOR", introAnim:"eye",
+   topics:[
+     {anim:"eye_defect", enT:"Human Eye & Accommodation", teT:"మానవ నేత్రం & సర్దుబాటు",
+      en:"Least distance of distinct vision is 25 cm. Ciliary muscles adjust the eye lens focal length to focus near and far objects on the retina.",
+      te:"స్పష్టదృష్టి కనీస దూరం 25 సెం.మీ. సిలియరీ కండరాలు కంటి కటక నాభ్యంతరాన్ని మార్చి రెటీనాపై ప్రతిబింబాన్ని ఏర్పరుస్తాయి."},
+     {anim:"eye_defect", enT:"Myopia (Near-Sightedness)", teT:"హ్రస్వదృష్టి (Myopia)",
+      en:"In Myopia, distant objects look blurred because image forms BEFORE the retina. It is corrected using a Bi-concave lens.",
+      te:"హ్రస్వదృష్టిలో దూరపు వస్తువులు స్పష్టంగా కనిపించవు. ప్రతిబింబం రెటీనాకు ముందే ఏర్పడుతుంది. పుటాకార కటకంతో సవరిస్తారు."},
+     {anim:"lens", enT:"Hypermetropia (Far-Sightedness)", teT:"దీర్ఘదృష్టి (Hypermetropia)",
+      en:"In Hypermetropia, nearby objects look blurred because image forms BEHIND the retina. It is corrected using a Bi-convex lens.",
+      te:"దీర్ఘదృష్టిలో దగ్గరి వస్తువులు స్పష్టంగా కనిపించవు. ప్రతిబింబం రెటీనా వెనుక ఏర్పడుతుంది. కుంభాకార కటకంతో సవరిస్తారు."},
+     {anim:"eye", enT:"Dispersion of Light (VIBGYOR)", teT:"కాంతి విక్షేపణం (VIBGYOR)",
+      en:"White light splits into 7 colours (VIBGYOR) through a glass prism. Red bends least (longest wavelength); Violet bends most.",
+      te:"తెల్లని కాంతి పట్టకం గుండా వెళ్ళినప్పుడు 7 రంగులుగా (VIBGYOR) విడిపోతుంది. ఎరుపు తక్కువగా, ఊదా ఎక్కువగా వంగుతుంది."},
+     {anim:"scattering", enT:"Scattering & Blue Sky", teT:"కాంతి పరిక్షేపణం & నీలి ఆకాశం",
+      en:"Nitrogen and Oxygen molecules in the atmosphere scatter short-wavelength blue light strongly, making the sky appear blue.",
+      te:"వాతావరణంలోని నైట్రోజన్, ఆక్సిజన్ అణువులు నీలి రంగు కాంతిని ఎక్కువగా పరిక్షేపణం చేయడం వల్ల ఆకాశం నీలంగా కనిపిస్తుంది."}
+   ],
+   qa:[
+     {anim:"eye_defect", enQ:"Q: How are Myopia and Hypermetropia corrected?", enA:"A: Myopia → Bi-concave lens; Hypermetropia → Bi-convex lens.",
+      teQ:"ప్ర: హ్రస్వదృష్టి, దీర్ఘదృష్టిని ఎలా సవరిస్తారు?", teA:"జ: హ్రస్వదృష్టికి పుటాకార కటకం, దీర్ఘదృష్టికి కుంభాకార కటకం వాడతారు."},
+     {anim:"scattering", enQ:"Q: Why does the sky appear blue?", enA:"A: N2 and O2 molecules scatter blue light more strongly than other colours.",
+      teQ:"ప్ర: ఆకాశం నీలంగా ఎందుకు కనిపిస్తుంది?", teA:"జ: N2, O2 అణువులు నీలి కాంతిని ఎక్కువగా పరిక్షేపణం చేస్తాయి."},
+     {anim:"eye", enQ:"Q: How is a rainbow formed?", enA:"A: Due to refraction, dispersion, and internal reflection of sunlight in water droplets.",
+      teQ:"ప్ర: ఇంద్రధనుస్సు ఎలా ఏర్పడుతుంది?", teA:"జ: నీటి బిందువులలో సూర్యకాంతి వక్రీభవనం, విక్షేపణం మరియు అంతర పరావర్తనం వల్ల."}
+   ],
    tipEn:"Myopia is short word → Concave; Hypermetropia is long → Convex.",
    tipTe:"హ్రస్వదృష్టికి పుటాకార, దీర్ఘదృష్టికి కుంభాకార కటకం!"},
+
   {n:6,en:"Structure of Atom",te:"పరమాణు నిర్మాణం",marks:"4–6 Marks",
-   formula:"nl^x  |  Max e- in shell = 2n²", diag:"atom",
-   enPts:["4 Quantum Numbers: n (shell), l (shape), ml (orientation), ms (spin).","Aufbau Principle: Electrons fill lowest (n+l) energy orbital first.","Pauli: No two electrons have all 4 quantum numbers same."],
-   tePts:["4 క్వాంటం సంఖ్యలు: n (కక్ష్య), l (ఆకారం), ml (దిశ), ms (స్పిన్).","ఆఫ్‌బౌ నియమం: ఎలక్ట్రాన్లు తక్కువ (n+l) శక్తి ఆర్బిటాల్‌ను ముందు నింపుతాయి.","పౌలీ నియమం: ఏ రెండు ఎలక్ట్రాన్లకు 4 క్వాంటం సంఖ్యలు సమానం కావు."],
-   enQ:["Q: State Hund's Rule.","A: Pairing occurs only after all degenerate orbitals get 1 e- each.","Q: Electronic configuration of Cr (24) & Cu (29)?","A: Cr: [Ar] 4s1 3d5 | Cu: [Ar] 4s1 3d10 (extra stability)."],
-   teQ:["ప్ర: హుండ్ నియమం రాయండి.","జ: సమశక్తి ఆర్బిటాళ్లలో ఒక్కో ఎలక్ట్రాన్ నిండిన తర్వాతే జతకూడుతాయి.","ప్ర: Cr (24), Cu (29) ఎలక్ట్రాన్ విన్యాసం?","జ: Cr: [Ar] 4s1 3d5 | Cu: [Ar] 4s1 3d10."],
-   tipEn:"Remember order: 1s 2s 2p 3s 3p 4s 3d (Moeller Chart).",
-   tipTe:"మాయిలర్ చార్ట్ క్రమం: 1s 2s 2p 3s 3p 4s 3d గుర్తుంచుకోండి."},
+   formula:"nl^x  |  Max e- in shell = 2n²", introAnim:"atom",
+   topics:[
+     {anim:"atom", enT:"Bohr's Model & Shells", teT:"బోర్ నమూనా & కక్ష్యలు",
+      en:"Electrons revolve in stationary shells K, L, M, N around the nucleus. Maximum electrons in a shell is 2n squared.",
+      te:"ఎలక్ట్రాన్లు కేంద్రకం చుట్టూ K, L, M, N కక్ష్యలలో తిరుగుతాయి. ఒక కక్ష్యలో గరిష్ట ఎలక్ట్రాన్లు 2n²."},
+     {anim:"quantum", enT:"4 Quantum Numbers (n, l, ml, ms)", teT:"4 క్వాంటం సంఖ్యలు",
+      en:"n gives shell size and energy, l gives orbital shape (s, p, d, f), ml gives orientation, and ms gives electron spin (+1/2 or -1/2).",
+      te:"n కక్ష్య పరిమాణం, l ఆర్బిటాల్ ఆకారం (s, p, d, f), ml దిశ, ms ఎలక్ట్రాన్ స్పిన్‌ను తెలుపుతాయి."},
+     {anim:"aufbau", enT:"Aufbau Principle & Moeller Chart", teT:"ఆఫ్‌బౌ నియమం & మాయిలర్ చార్ట్",
+      en:"Electrons enter the lowest energy (n + l) orbital first: 1s, 2s, 2p, 3s, 3p, 4s, then 3d.",
+      te:"ఎలక్ట్రాన్లు తక్కువ (n + l) శక్తి గల ఆర్బిటాల్‌ను ముందు నింపుతాయి: 1s, 2s, 2p, 3s, 3p, 4s, 3d."},
+     {anim:"quantum", enT:"Pauli Exclusion Principle", teT:"పౌలీ వర్జన నియమం",
+      en:"No two electrons in the same atom can have all four quantum numbers identical. An orbital holds max 2 electrons with opposite spins.",
+      te:"ఒకే పరమాణువులోని ఏ రెండు ఎలక్ట్రాన్లకు నాలుగు క్వాంటం సంఖ్యలు సమానంగా ఉండవు."},
+     {anim:"aufbau", enT:"Hund's Rule of Maximum Multiplicity", teT:"హుండ్ నియమం",
+      en:"Pairing of electrons in degenerate orbitals happens only after every orbital gets one electron each.",
+      te:"సమశక్తి ఆర్బిటాళ్లలో ప్రతి దానికి ఒక్కో ఎలక్ట్రాన్ నిండిన తర్వాతే జతకూడటం మొదలవుతుంది."}
+   ],
+   qa:[
+     {anim:"aufbau", enQ:"Q: State Hund's Rule.", enA:"A: Pairing occurs only after all degenerate orbitals get 1 electron each.",
+      teQ:"ప్ర: హుండ్ నియమం రాయండి.", teA:"జ: సమశక్తి ఆర్బిటాళ్లలో ఒక్కో ఎలక్ట్రాన్ నిండిన తర్వాతే జతకూడుతాయి."},
+     {anim:"atom", enQ:"Q: Electronic configuration of Cr (24) & Cu (29)?", enA:"A: Cr: [Ar] 4s1 3d5 and Cu: [Ar] 4s1 3d10 (extra half/full-filled stability).",
+      teQ:"ప్ర: Cr (24) మరియు Cu (29) ఎలక్ట్రాన్ విన్యాసం?", teA:"జ: Cr: [Ar] 4s1 3d5 మరియు Cu: [Ar] 4s1 3d10."},
+     {anim:"quantum", enQ:"Q: What are the shapes of s and p orbitals?", enA:"A: s-orbital is spherical; p-orbitals (px, py, pz) are dumbbell shaped.",
+      teQ:"ప్ర: s మరియు p ఆర్బిటాళ్ల ఆకారాలు ఏమిటి?", teA:"జ: s-ఆర్బిటాల్ గోళాకారం; p-ఆర్బిటాల్ డంబెల్ ఆకారం."}
+   ],
+   tipEn:"Remember Moeller order: 1s 2s 2p 3s 3p 4s 3d!",
+   tipTe:"మాయిలర్ చార్ట్ క్రమం: 1s 2s 2p 3s 3p 4s 3d గుర్తుంచుకోండి!"},
+
   {n:7,en:"Classification of Elements - Periodic Table",te:"మూలకాల వర్గీకరణ - ఆవర్తన పట్టిక",marks:"6–8 Marks",
-   formula:"18 Groups  |  7 Periods  |  Modern Law (Z)", diag:"periodic",
-   enPts:["Modern Periodic Law is based on Atomic Number (Z).","Down a Group: Atomic radius INCREASES; Ionization Energy DECREASES.","Across a Period: Atomic radius DECREASES; Electronegativity INCREASES."],
-   tePts:["ఆధునిక ఆవర్తన నియమం పరమాణు సంఖ్య (Z) పై ఆధారపడి ఉంటుంది.","గ్రూపులో పైనుంచి కిందకు: పరమాణు వ్యాసార్థం పెరుగుతుంది.","పీరియడ్‌లో ఎడమ నుండి కుడికి: వ్యాసార్థం తగ్గుతుంది, ఋణవిద్యుదాత్మకత పెరుగుతుంది."],
-   enQ:["Q: State Modern Periodic Law.","A: Properties of elements are periodic functions of atomic numbers.","Q: How does atomic radius change in groups & periods?","A: Increases down a group; decreases left to right in a period."],
-   teQ:["ప్ర: ఆధునిక ఆవర్తన నియమం రాయండి.","జ: మూలకాల ధర్మాలు వాటి పరమాణు సంఖ్యల ఆవర్తన ప్రమేయాలు.","ప్ర: గ్రూపులు, పీరియడ్లలో పరమాణు వ్యాసార్థం ఎలా మారుతుంది?","జ: గ్రూపులో పెరుగుతుంది; పీరియడ్‌లో తగ్గుతుంది."],
+   formula:"18 Groups  |  7 Periods  |  Modern Law (Z)", introAnim:"periodic",
+   topics:[
+     {anim:"periodic", enT:"Modern Periodic Law (Moseley)", teT:"ఆధునిక ఆవర్తన నియమం",
+      en:"Properties of elements are periodic functions of their Atomic Numbers (Z), not atomic weights. There are 18 Groups and 7 Periods.",
+      te:"మూలకాల ధర్మాలు వాటి పరమాణు సంఖ్యల (Z) ఆవర్తన ప్రమేయాలు. ఇందులో 18 గ్రూపులు, 7 పీరియడ్లు ఉన్నాయి."},
+     {anim:"periodic", enT:"s, p, d, f Blocks", teT:"s, p, d, f బ్లాకులు",
+      en:"Group 1 are Alkali metals, Group 2 Alkaline earth metals, Group 17 Halogens, and Group 18 are Noble Gases (inert).",
+      te:"గ్రూప్ 1 క్షార లోహాలు, గ్రూప్ 17 హాలోజన్లు, గ్రూప్ 18 జడ వాయువులు (నోబుల్ గ్యాసెస్)."},
+     {anim:"atom_size", enT:"Atomic Radius Trend", teT:"పరమాణు వ్యాసార్థం మార్పు",
+      en:"Down a Group, atomic radius INCREASES as new shells are added. Across a Period left to right, radius DECREASES due to nuclear pull.",
+      te:"గ్రూపులో పైనుంచి కిందకు వ్యాసార్థం పెరుగుతుంది. పీరియడ్‌లో ఎడమ నుండి కుడికి తగ్గుతుంది."},
+     {anim:"atom_size", enT:"Ionization Energy & Electronegativity", teT:"అయనీకరణ శక్తి & ఋణవిద్యుదాత్మకత",
+      en:"Both Ionization Energy and Electronegativity DECREASE down a group and INCREASE across a period. Fluorine is most electronegative.",
+      te:"అయనీకరణ శక్తి, ఋణవిద్యుదాత్మకత గ్రూపులో తగ్గి, పీరియడ్‌లో పెరుగుతాయి. ఫ్లోరిన్ అత్యధిక ఋణవిద్యుదాత్మక మూలకం."},
+     {anim:"periodic", enT:"Metallic Character", teT:"లోహ స్వభావం",
+      en:"Metallic character INCREASES down a group and DECREASES across a period. Non-metals are on the right side of the table.",
+      te:"లోహ స్వభావం గ్రూపులో కిందకు పెరుగుతుంది, పీరియడ్‌లో కుడికి తగ్గుతుంది."}
+   ],
+   qa:[
+     {anim:"periodic", enQ:"Q: State Modern Periodic Law.", enA:"A: Physical and chemical properties of elements are periodic functions of their atomic numbers.",
+      teQ:"ప్ర: ఆధునిక ఆవర్తన నియమం రాయండి.", teA:"జ: మూలకాల ధర్మాలు వాటి పరమాణు సంఖ్యల ఆవర్తన ప్రమేయాలు."},
+     {anim:"atom_size", enQ:"Q: How does atomic radius change in groups & periods?", enA:"A: Increases down a group (more shells); decreases left to right in a period.",
+      teQ:"ప్ర: గ్రూపులు, పీరియడ్లలో పరమాణు వ్యాసార్థం ఎలా మారుతుంది?", teA:"జ: గ్రూపులో పెరుగుతుంది; పీరియడ్‌లో తగ్గుతుంది."},
+     {anim:"periodic", enQ:"Q: Why are Group 18 elements called Noble Gases?", enA:"A: They have completely filled valence shells (octet) and are chemically inert.",
+      teQ:"ప్ర: 18వ గ్రూపు మూలకాలను జడ వాయువులు ఎందుకు అంటారు?", teA:"జ: వాటి బాహ్య కక్ష్య పూర్తిగా నిండి రసాయనికంగా స్థిరంగా ఉంటాయి."}
+   ],
    tipEn:"Size ↑ Down a group (more shells), Size ↓ Across a period!",
    tipTe:"గ్రూపులో కిందకు సైజు పెరుగుతుంది, పీరియడ్‌లో కుడికి తగ్గుతుంది!"},
+
   {n:8,en:"Chemical Bonding",te:"రసాయన బంధం",marks:"4–6 Marks",
-   formula:"Ionic (Transfer)  |  Covalent (Sharing)", diag:"bond",
-   enPts:["Ionic bond: Transfer of electrons (Metal + Non-metal, e.g., NaCl).","Covalent bond: Sharing of electrons (Non-metals, e.g., H2O, CH4).","Shapes: CH4 Tetrahedral (109°28'), H2O V-shape (104°31'), NH3 Pyramidal."],
-   tePts:["అయానిక బంధం: ఎలక్ట్రాన్ల బదిలీ (లోహం + అలోహం, ఉదా: NaCl).","సమయోజనీయ బంధం: ఎలక్ట్రాన్ల భాగస్వామ్యం (ఉదా: H2O, CH4).","ఆకారాలు: CH4 చతుర్ముఖీయం, H2O V-ఆకారం, NH3 పిరమిడ్."],
-   enQ:["Q: Difference between Ionic and Covalent compounds?","A: Ionic: high MP, conduct in molten state. Covalent: low MP, poor conductors.","Q: Explain formation of N2 or O2 molecule.","A: N2 has triple bond (3 shared pairs); O2 has double bond."],
-   teQ:["ప్ర: అయానిక, సమయోజనీయ సమ్మేళనాల మధ్య భేదాలు?","జ: అయానిక: అధిక ద్రవీభవన స్థానం. సమయోజనీయ: తక్కువ ద్రవీభవన స్థానం.","ప్ర: N2 మరియు O2 అణువుల బంధాలు?","జ: N2 లో త్రిక బంధం, O2 లో ద్విబంధం ఉంటాయి."],
+   formula:"Ionic (Transfer)  |  Covalent (Sharing)", introAnim:"bond",
+   topics:[
+     {anim:"bond", enT:"Octet Rule & Valence Electrons", teT:"అష్టక నియమం & వేలెన్సీ ఎలక్ట్రాన్లు",
+      en:"Atoms lose, gain, or share electrons to achieve 8 electrons in their outermost shell (Octet), like noble gases.",
+      te:"పరమాణువులు బాహ్య కక్ష్యలో 8 ఎలక్ట్రాన్లు (అష్టకం) పొందడానికి ఎలక్ట్రాన్లను బదిలీ లేదా భాగస్వామ్యం చేసుకుంటాయి."},
+     {anim:"bond", enT:"Ionic Bond (Electrovalent)", teT:"అయానిక బంధం",
+      en:"Formed by complete transfer of electrons from a Metal to a Non-metal, e.g., Na transfers 1 electron to Cl forming NaCl.",
+      te:"లోహం నుండి అలోహానికి ఎలక్ట్రాన్ల పూర్తి బదిలీ వల్ల ఏర్పడుతుంది. ఉదా: NaCl."},
+     {anim:"covalent", enT:"Covalent Bond (Sharing)", teT:"సమయోజనీయ బంధం",
+      en:"Formed by mutual sharing of electrons between non-metals. H2 has single bond, O2 has double bond, and N2 has triple bond.",
+      te:"అలోహాల మధ్య ఎలక్ట్రాన్ల పరస్పర భాగస్వామ్యం వల్ల ఏర్పడుతుంది. O2 లో ద్విబంధం, N2 లో త్రికబంధం ఉంటాయి."},
+     {anim:"covalent", enT:"VSEPR Molecular Shapes", teT:"అణువుల ఆకారాలు (VSEPR)",
+      en:"CH4 (Methane) is Tetrahedral (109°28'), NH3 (Ammonia) is Pyramidal (107°48'), and H2O (Water) is V-shape (104°31').",
+      te:"CH4 చతుర్ముఖీయం (109°28'), NH3 పిరమిడ్ (107°48'), H2O V-ఆకారం (104°31') కలిగి ఉంటాయి."},
+     {anim:"bond", enT:"Properties: Ionic vs Covalent", teT:"ధర్మాలు: అయానిక vs సమయోజనీయ",
+      en:"Ionic compounds are crystalline solids with high melting points and conduct electricity in molten/aqueous state.",
+      te:"అయానిక సమ్మేళనాలు అధిక ద్రవీభవన స్థానం కలిగి ఉండి, ద్రావణ స్థితిలో విద్యుత్ వాహకాలుగా పనిచేస్తాయి."}
+   ],
+   qa:[
+     {anim:"bond", enQ:"Q: Difference between Ionic and Covalent compounds?", enA:"A: Ionic: electron transfer, high MP. Covalent: electron sharing, low MP.",
+      teQ:"ప్ర: అయానిక, సమయోజనీయ సమ్మేళనాల మధ్య భేదాలు?", teA:"జ: అయానిక: ఎలక్ట్రాన్ బదిలీ, అధిక MP. సమయోజనీయ: భాగస్వామ్యం, తక్కువ MP."},
+     {anim:"covalent", enQ:"Q: Explain bonds in O2 and N2 molecules.", enA:"A: O2 shares 2 pairs (double bond); N2 shares 3 pairs (triple bond).",
+      teQ:"ప్ర: O2 మరియు N2 అణువులలోని బంధాలు ఏవి?", teA:"జ: O2 లో ద్విబంధం, N2 లో త్రికబంధం ఉంటాయి."},
+     {anim:"covalent", enQ:"Q: Why is H2O V-shaped instead of linear?", enA:"A: Because Oxygen has 2 lone pairs of electrons that repel the O-H bond pairs.",
+      teQ:"ప్ర: నీటి అణువు V-ఆకారంలో ఎందుకు ఉంటుంది?", teA:"జ: ఆక్సిజన్‌పై ఉన్న 2 ఒంటరి ఎలక్ట్రాన్ జతల వికర్షణ వల్ల."}
+   ],
    tipEn:"Ionic = Give & Take (NaCl); Covalent = Caring & Sharing (H2O)!",
    tipTe:"అయానిక = ఇచ్చిపుచ్చుకోవడం (NaCl); సమయోజనీయ = పంచుకోవడం (H2O)!"},
+
   {n:9,en:"Electric Current",te:"విద్యుత్ ప్రవాహం",marks:"6–8 Marks",
-   formula:"V = IR  |  Rs = R1+R2  |  1/Rp = 1/R1+1/R2", diag:"circuit",
-   enPts:["Ohm's Law: V = IR at constant temperature (V/I = constant).","Resistance R = ρL/A (depends on Length, Area, Material, Temp).","House wiring is always in PARALLEL so each device gets 220V."],
-   tePts:["ఓమ్ నియమం: స్థిర ఉష్ణోగ్రత వద్ద V = IR.","నిరోధం R = ρL/A (పొడవు, వైశాల్యం, పదార్థం, ఉష్ణోగ్రతపై ఆధారపడుతుంది).","ఇళ్లలో విద్యుత్ వలయం ఎల్లప్పుడూ సమాంతర సంధానంలో ఉంటుంది."],
-   enQ:["Q: State Ohm's Law and draw V-I graph.","A: V ∝ I at constant temp; V-I graph is a straight line through origin.","Q: Why are household appliances connected in parallel?","A: Each gets equal voltage (220V) and works independently."],
-   teQ:["ప్ర: ఓమ్ నియమం మరియు V-I గ్రాఫ్ రాయండి.","జ: స్థిర ఉష్ణోగ్రత వద్ద V ∝ I; గ్రాఫ్ మూలబిందువు గుండా సరళరేఖ.","ప్ర: ఇళ్లలో సమాంతర సంధానం ఎందుకు వాడతారు?","జ: ప్రతి పరికరానికి సమాన వోల్టేజ్ (220V) అందుతుంది."],
+   formula:"V = IR  |  Rs = R1+R2  |  1/Rp = 1/R1+1/R2", introAnim:"circuit",
+   topics:[
+     {anim:"circuit", enT:"Electric Current & Potential Difference", teT:"విద్యుత్ ప్రవాహం & పొటెన్షియల్ భేదం",
+      en:"Current I = Q / t (unit: Ampere). Potential difference V = W / Q (unit: Volt). Ammeter is in series; Voltmeter in parallel.",
+      te:"విద్యుత్ ప్రవాహం I = Q / t (ఆంపియర్). పొటెన్షియల్ భేదం V = W / Q (వోల్ట్)."},
+     {anim:"vi_graph", enT:"Ohm's Law & V-I Graph", teT:"ఓమ్ నియమం & V-I గ్రాఫ్",
+      en:"At constant temperature, V is directly proportional to I: V = IR. The V-I graph of an Ohmic conductor is a straight line through origin.",
+      te:"స్థిర ఉష్ణోగ్రత వద్ద V ∝ I (V = IR). ఓమీయ వాహకాల V-I గ్రాఫ్ మూలబిందువు గుండా సరళరేఖగా ఉంటుంది."},
+     {anim:"circuit", enT:"Factors Affecting Resistance", teT:"నిరోధాన్ని ప్రభావితం చేసే అంశాలు",
+      en:"Resistance R = ρL / A. It increases with length L and temperature, decreases with area A, and depends on material.",
+      te:"నిరోధం R = ρL / A. ఇది తీగ పొడవు, అడ్డుకోత వైశాల్యం, పదార్థం మరియు ఉష్ణోగ్రతపై ఆధారపడుతుంది."},
+     {anim:"parallel", enT:"Series vs Parallel Circuits", teT:"శ్రేణి & సమాంతర సంధానం",
+      en:"In Series: Rs = R1 + R2 (same current). In Parallel: 1/Rp = 1/R1 + 1/R2 (same voltage). House wiring is always PARALLEL.",
+      te:"శ్రేణిలో Rs = R1 + R2. సమాంతరంలో 1/Rp = 1/R1 + 1/R2. ఇళ్లలో ఎల్లప్పుడూ సమాంతర సంధానం వాడతారు."},
+     {anim:"parallel", enT:"Electric Power & Fuse", teT:"విద్యుత్ సామర్థ్యం & ఫ్యూజ్",
+      en:"Power P = VI = I²R (unit: Watt). Commercial unit is 1 kWh (1 Unit). Fuse melts during overload to protect appliances.",
+      te:"విద్యుత్ సామర్థ్యం P = VI (వాట్). వాణిజ్య ప్రమాణం 1 kWh (1 యూనిట్). ఓవర్‌లోడ్ నుండి ఫ్యూజ్ కాపాడుతుంది."}
+   ],
+   qa:[
+     {anim:"vi_graph", enQ:"Q: State Ohm's Law and draw V-I graph.", enA:"A: V ∝ I at constant temp (V = IR); V-I graph is a straight line through origin.",
+      teQ:"ప్ర: ఓమ్ నియమం మరియు V-I గ్రాఫ్ రాయండి.", teA:"జ: స్థిర ఉష్ణోగ్రత వద్ద V = IR; గ్రాఫ్ మూలబిందువు గుండా సరళరేఖ."},
+     {anim:"parallel", enQ:"Q: Why are household appliances connected in parallel?", enA:"A: Each appliance gets equal 220V and works independently even if one fails.",
+      teQ:"ప్ర: ఇళ్లలో సమాంతర సంధానం ఎందుకు వాడతారు?", teA:"జ: ప్రతి పరికరానికి సమాన 220V అంది, ఒకటి పాడైనా మిగతావి పనిచేస్తాయి."},
+     {anim:"circuit", enQ:"Q: Why is Tungsten used in bulb filaments?", enA:"A: Tungsten has a very high melting point (3422°C) and high resistance.",
+      teQ:"ప్ర: బల్బు ఫిలమెంట్‌లో టంగ్‌స్టన్ ఎందుకు వాడతారు?", teA:"జ: దీనికి అత్యధిక ద్రవీభవన స్థానం మరియు అధిక నిరోధం ఉంటాయి."}
+   ],
    tipEn:"VIR Triangle: Cover V → I×R; Cover I → V/R; Cover R → V/I!",
    tipTe:"V = I × R త్రిభుజం గుర్తుంచుకుంటే ఏ లెక్కైనా సులభం!"},
+
   {n:10,en:"Electromagnetism",te:"విద్యుదయస్కాంతత్వం",marks:"6–8 Marks",
-   formula:"F = ILB sinθ  |  ε = ΔΦ / Δt", diag:"magnet",
-   enPts:["Oersted: Current carrying wire produces magnetic field around it.","Electric Motor converts Electrical energy → Mechanical energy.","Generator converts Mechanical energy → Electrical energy (Faraday's Law)."],
-   tePts:["ఆయర్‌స్టెడ్: విద్యుత్ ప్రవహించే తీగ చుట్టూ అయస్కాంత క్షేత్రం ఏర్పడుతుంది.","విద్యుత్ మోటార్: విద్యుత్ శక్తిని → యాంత్రిక శక్తిగా మారుస్తుంది.","జనరేటర్: యాంత్రిక శక్తిని → విద్యుత్ శక్తిగా మారుస్తుంది."],
-   enQ:["Q: State Faraday's Law of Electromagnetic Induction.","A: Induced EMF is equal to rate of change of magnetic flux (ε = ΔΦ/Δt).","Q: Difference between AC and DC Generator?","A: AC uses Slip rings; DC uses Split-ring commutator."],
-   teQ:["ప్ర: ఫారడే విద్యుదయస్కాంత ప్రేరణ నియమం రాయండి.","జ: ప్రేరిత EMF అయస్కాంత అభివాహ మార్పు రేటుకు సమానం.","ప్ర: AC మరియు DC జనరేటర్ల మధ్య భేదం?","జ: AC లో స్లిప్ రింగులు, DC లో స్ప్లిట్ రింగులు ఉంటాయి."],
+   formula:"F = ILB sinθ  |  ε = ΔΦ / Δt", introAnim:"magnet",
+   topics:[
+     {anim:"magnet", enT:"Oersted Experiment & Magnetic Field", teT:"ఆయర్‌స్టెడ్ ప్రయోగం & అయస్కాంత క్షేత్రం",
+      en:"A current-carrying wire produces a magnetic field around it, deflecting a compass needle. Right-hand thumb rule gives field direction.",
+      te:"విద్యుత్ ప్రవహించే తీగ చుట్టూ అయస్కాంత క్షేత్రం ఏర్పడుతుంది. కుడిచేతి బొటనవేలు నియమం దిశను చూపుతుంది."},
+     {anim:"motor", enT:"Force on Current-Carrying Wire", teT:"తీగపై అయస్కాంత బలం",
+      en:"A current-carrying wire in a magnetic field experiences force F = ILB sinθ. Maximum force occurs when angle θ is 90 degrees.",
+      te:"అయస్కాంత క్షేత్రంలో ఉన్న విద్యుత్ తీగపై F = ILB sinθ బలం పనిచేస్తుంది."},
+     {anim:"motor", enT:"Electric Motor Principle", teT:"విద్యుత్ మోటార్ సూత్రం",
+      en:"An Electric Motor converts Electrical energy into Mechanical energy using a split-ring commutator to keep the coil rotating.",
+      te:"విద్యుత్ మోటార్ విద్యుత్ శక్తిని యాంత్రిక శక్తిగా మారుస్తుంది. ఇందులో స్ప్లిట్-రింగ్ కమ్యుటేటర్ ఉంటుంది."},
+     {anim:"magnet", enT:"Faraday's Law of Induction", teT:"ఫారడే ప్రేరణ నియమం",
+      en:"Changing magnetic flux through a coil induces EMF (ε = ΔΦ / Δt). Lenz's law states induced current opposes the cause.",
+      te:"తీగచుట్టలో అయస్కాంత అభివాహం మారడం వల్ల EMF (ε = ΔΦ/Δt) ప్రేరితమవుతుంది."},
+     {anim:"motor", enT:"AC vs DC Generator", teT:"AC మరియు DC జనరేటర్",
+      en:"A Generator converts Mechanical energy into Electrical energy. AC Generator uses Slip Rings; DC Generator uses Split Rings.",
+      te:"జనరేటర్ యాంత్రిక శక్తిని విద్యుత్ శక్తిగా మారుస్తుంది. AC లో స్లిప్ రింగులు, DC లో స్ప్లిట్ రింగులు ఉంటాయి."}
+   ],
+   qa:[
+     {anim:"magnet", enQ:"Q: State Faraday's Law of Electromagnetic Induction.", enA:"A: Induced EMF is equal to the rate of change of magnetic flux (ε = ΔΦ/Δt).",
+      teQ:"ప్ర: ఫారడే విద్యుదయస్కాంత ప్రేరణ నియమం రాయండి.", teA:"జ: ప్రేరిత EMF అయస్కాంత అభివాహ మార్పు రేటుకు సమానం."},
+     {anim:"motor", enQ:"Q: Difference between AC and DC Generator?", enA:"A: AC Generator uses Slip rings (alternating current); DC uses Split-ring commutator.",
+      teQ:"ప్ర: AC మరియు DC జనరేటర్ల మధ్య భేదం?", teA:"జ: AC లో స్లిప్ రింగులు, DC లో స్ప్లిట్ రింగులు ఉంటాయి."},
+     {anim:"motor", enQ:"Q: What is the energy conversion in Motor & Generator?", enA:"A: Motor: Electrical → Mechanical. Generator: Mechanical → Electrical.",
+      teQ:"ప్ర: మోటార్ మరియు జనరేటర్లలో శక్తి మార్పిడి ఏమిటి?", teA:"జ: మోటార్: విద్యుత్ → యాంత్రికం. జనరేటర్: యాంత్రికం → విద్యుత్."}
+   ],
    tipEn:"Motor = Electricity IN; Generator = Electricity OUT!",
    tipTe:"మోటార్ = కరెంట్ తీసుకుంటుంది; జనరేటర్ = కరెంట్ ఇస్తుంది!"},
+
   {n:11,en:"Principles of Metallurgy",te:"లోహసంగ్రహణ శాస్త్రం",marks:"4–6 Marks",
-   formula:"Fe2O3 + 2Al → 2Fe + Al2O3 + Heat", diag:"metal",
-   enPts:["Froth Flotation is used to concentrate Sulphide ores.","Roasting: Heating in PRESENCE of air | Calcination: ABSENCE of air.","Thermite Reaction (Fe2O3 + 2Al) joins cracked railway tracks."],
-   tePts:["సల్ఫైడ్ ధాతువుల సాంద్రీకరణకు ప్లవన ప్రక్రియ వాడతారు.","భర్జనం (Roasting): గాలి సమక్షంలో | భస్మీకరణం (Calcination): గాలి లేకుండా.","థర్మైట్ చర్యను రైలు పట్టాల అతుకు వేయడానికి వాడతారు."],
-   enQ:["Q: Differentiate Roasting and Calcination.","A: Roasting: with O2 (sulphides). Calcination: without O2 (carbonates).","Q: How do we prevent corrosion of iron?","A: Painting, oiling, galvanization (zinc coating), alloying."],
-   teQ:["ప్ర: భర్జనం మరియు భస్మీకరణం మధ్య భేదం?","జ: భర్జనం: ఆక్సిజన్ సమక్షంలో. భస్మీకరణం: ఆక్సిజన్ లేకుండా.","ప్ర: ఇనుము తుప్పు పట్టకుండా నివారణ చర్యలు?","జ: పెయింటింగ్, గ్రీజింగ్, గాల్వనైజేషన్, మిశ్రమ లోహాలు."],
+   formula:"Fe2O3 + 2Al → 2Fe + Al2O3 + Heat", introAnim:"metal",
+   topics:[
+     {anim:"metal", enT:"Minerals, Ores & Gangue", teT:"ఖనిజాలు, ధాతువులు & గాంగ్",
+      en:"Ores are minerals from which metals are extracted profitably. Impurities like sand and clay in ore are called Gangue.",
+      te:"లాభదాయకంగా లోహాన్ని వెలికితీసే ఖనిజాలను ధాతువులు అంటారు. అందులోని మలినాలను గాంగ్ అంటారు."},
+     {anim:"froth", enT:"Froth Flotation (Sulphide Ores)", teT:"ప్లవన ప్రక్రియ (సల్ఫైడ్ ధాతువులు)",
+      en:"Froth flotation concentrates Sulphide ores. Pine oil wets ore particles which rise with air bubbles, while gangue sinks.",
+      te:"సల్ఫైడ్ ధాతువుల సాంద్రీకరణకు ప్లవన ప్రక్రియ వాడతారు. గాలి బుడగలతో ధాతువు పైకి తేలుతుంది."},
+     {anim:"metal", enT:"Roasting vs Calcination", teT:"భర్జనం vs భస్మీకరణం",
+      en:"Roasting heats sulphide ores in PRESENCE of air (O2). Calcination heats carbonate ores in ABSENCE of air.",
+      te:"భర్జనం (Roasting): గాలి సమక్షంలో వేడి చేయడం. భస్మీకరణం (Calcination): గాలి లేకుండా వేడి చేయడం."},
+     {anim:"metal", enT:"Thermite Reaction (Railway Tracks)", teT:"థర్మైట్ చర్య (రైలు పట్టాలు)",
+      en:"Iron oxide reacts with Aluminium (Fe2O3 + 2Al → 2Fe + Al2O3 + Heat) producing molten iron to weld cracked railway tracks.",
+      te:"ఐరన్ ఆక్సైడ్ అల్యూమినియంతో చర్య జరిపి కరిగిన ఇనుమును ఇస్తుంది. దీనితో రైలు పట్టాల అతుకు వేస్తారు."},
+     {anim:"froth", enT:"Preventing Corrosion of Iron", teT:"తుప్పు నివారణ చర్యలు",
+      en:"Iron rusts in presence of air and water. Prevented by painting, oiling, galvanization (zinc coating), and alloying (stainless steel).",
+      te:"పెయింటింగ్, గ్రీజింగ్, గాల్వనైజేషన్ (జింక్ పూత) మరియు మిశ్రమ లోహాల ద్వారా తుప్పును నివారిస్తారు."}
+   ],
+   qa:[
+     {anim:"metal", enQ:"Q: Differentiate Roasting and Calcination.", enA:"A: Roasting: with O2 (sulphides). Calcination: without O2 (carbonates).",
+      teQ:"ప్ర: భర్జనం మరియు భస్మీకరణం మధ్య భేదం?", teA:"జ: భర్జనం: ఆక్సిజన్ సమక్షంలో. భస్మీకరణం: ఆక్సిజన్ లేకుండా."},
+     {anim:"metal", enQ:"Q: Write the Thermite reaction & its use.", enA:"A: Fe2O3 + 2Al → 2Fe + Al2O3 + Heat. Used to join cracked railway tracks.",
+      teQ:"ప్ర: థర్మైట్ చర్య మరియు దాని ఉపయోగం రాయండి.", teA:"జ: Fe2O3 + 2Al → 2Fe + Al2O3 + ఉష్ణం. రైలు పట్టాల అతుకు వేయడానికి వాడతారు."},
+     {anim:"froth", enQ:"Q: Which ores are concentrated by Froth Flotation?", enA:"A: Sulphide ores (like Galena PbS, Zinc blende ZnS).",
+      teQ:"ప్ర: ప్లవన ప్రక్రియ ద్వారా ఏ ధాతువులను సాంద్రీకరిస్తారు?", teA:"జ: సల్ఫైడ్ ధాతువులను."}
+   ],
    tipEn:"Roasting has 'O' → Oxygen present! Calcination → Carbonates!",
    tipTe:"Roasting లో 'O' ఉంది → ఆక్సిజన్ ఉంటుంది!"},
+
   {n:12,en:"Carbon and its Compounds",te:"కార్బన్ మరియు దాని సమ్మేళనాలు",marks:"6–8 Marks",
-   formula:"CnH2n+2 (Alkane) | CnH2n (Alkene) | CnH2n-2 (Alkyne)", diag:"carbon",
-   enPts:["Catenation: Self-linking property of carbon forming long chains.","Allotropes: Diamond (hardest), Graphite (conductor), C60 Fullerene.","Esterification: Acid + Alcohol → Sweet-smelling Ester + Water."],
-   tePts:["కాటినేషన్: కార్బన్ పరమాణువులు పొడవైన గొలుసులుగా ఏర్పడే ధర్మం.","రూపాంతరాలు: వజ్రం, గ్రాఫైట్ (విద్యుత్ వాహకం), ఫుల్లరీన్ C60.","ఎస్టరీకరణం: ఆమ్లం + ఆల్కహాల్ → సువాసన గల ఎస్టర్ + నీరు."],
-   enQ:["Q: Explain cleansing action of soap (Micelle).","A: Hydrophobic tail traps oil/dirt; hydrophilic head stays in water.","Q: Write differences between Alkanes, Alkenes, Alkynes.","A: Single bond (CnH2n+2), Double (CnH2n), Triple (CnH2n-2)."],
-   teQ:["ప్ర: సబ్బు శుభ్రపరిచే చర్య (మిసెల్) వివరించండి.","జ: తోక భాగం నూనె/మురికిని పట్టుకుంటుంది; తల భాగం నీటిలో కరుగుతుంది.","ప్ర: ఆల్కేన్, ఆల్కీన్, ఆల్కైన్ సాధారణ సూత్రాలు?","జ: ఏక బంధం CnH2n+2, ద్విబంధం CnH2n, త్రికబంధం CnH2n-2."],
+   formula:"CnH2n+2 (Alkane) | CnH2n (Alkene) | CnH2n-2 (Alkyne)", introAnim:"carbon",
+   topics:[
+     {anim:"carbon", enT:"Catenation & Tetravalency", teT:"కాటినేషన్ & చతుర్సంయోజకత",
+      en:"Carbon has valency 4 and shows Catenation—linking with itself to form long chains, branches, and rings.",
+      te:"కార్బన్ సంయోజకత 4. ఇది తనతో తాను బంధాలు ఏర్పరచుకుని పొడవైన గొలుసులుగా (కాటినేషన్) మారుతుంది."},
+     {anim:"carbon", enT:"Allotropes of Carbon", teT:"కార్బన్ రూపాంతరాలు",
+      en:"Diamond (hardest, 3D tetrahedral), Graphite (soft, good conductor of electricity), and Buckminsterfullerene (C60 football shape).",
+      te:"వజ్రం (అత్యంత కఠినం), గ్రాఫైట్ (విద్యుత్ వాహకం), ఫుల్లరీన్ C60 (ఫుట్‌బాల్ ఆకారం)."},
+     {anim:"covalent", enT:"Alkanes, Alkenes & Alkynes", teT:"ఆల్కేన్, ఆల్కీన్ & ఆల్కైన్",
+      en:"Alkanes have single bonds (CnH2n+2), Alkenes have double bonds (CnH2n), and Alkynes have triple bonds (CnH2n-2).",
+      te:"ఆల్కేన్: ఏకబంధం (CnH2n+2), ఆల్కీన్: ద్విబంధం (CnH2n), ఆల్కైన్: త్రికబంధం (CnH2n-2)."},
+     {anim:"salts", enT:"Esterification Reaction", teT:"ఎస్టరీకరణం",
+      en:"Carboxylic acid reacts with Alcohol in presence of conc. H2SO4 to form a sweet-smelling Ester and water (used in perfumes).",
+      te:"ఆమ్లం, ఆల్కహాల్‌తో చర్య జరిపి సువాసన గల ఎస్టర్ మరియు నీటిని ఏర్పరుస్తుంది."},
+     {anim:"micelle", enT:"Cleansing Action of Soap (Micelle)", teT:"సబ్బు శుభ్రపరిచే చర్య (మిసెల్)",
+      en:"Soap has a hydrophobic tail that traps oil/dirt and a hydrophilic head that stays in water, forming a spherical Micelle.",
+      te:"సబ్బులోని తోక భాగం నూనె/మురికిని పట్టుకుంటుంది, తల భాగం నీటిలో కరిగి మిసెల్ ఏర్పరుస్తుంది."}
+   ],
+   qa:[
+     {anim:"micelle", enQ:"Q: Explain cleansing action of soap (Micelle).", enA:"A: Hydrophobic tail traps oil/dirt; hydrophilic head stays in water, washing dirt away.",
+      teQ:"ప్ర: సబ్బు శుభ్రపరిచే చర్య (మిసెల్) వివరించండి.", teA:"జ: తోక భాగం మురికిని పట్టుకుని, తల భాగం నీటిలో కరిగి మురికిని తొలగిస్తుంది."},
+     {anim:"covalent", enQ:"Q: General formulas of Alkanes, Alkenes, Alkynes?", enA:"A: Alkane: CnH2n+2, Alkene: CnH2n, Alkyne: CnH2n-2.",
+      teQ:"ప్ర: ఆల్కేన్, ఆల్కీన్, ఆల్కైన్ సాధారణ సూత్రాలు?", teA:"జ: ఆల్కేన్ CnH2n+2, ఆల్కీన్ CnH2n, ఆల్కైన్ CnH2n-2."},
+     {anim:"carbon", enQ:"Q: Why is Graphite a good conductor of electricity?", enA:"A: Each carbon bonds with 3 others, leaving 1 free delocalized electron to conduct current.",
+      teQ:"ప్ర: గ్రాఫైట్ మంచి విద్యుత్ వాహకం ఎందుకు?", teA:"జ: ఇందులో ప్రతి కార్బన్‌కు ఒక స్వేచ్ఛా ఎలక్ట్రాన్ ఉండటం వల్ల."}
+   ],
    tipEn:"A-E-Y order: Alkane (+2), Alkene (0), Alkyne (-2)!",
    tipTe:"A-E-Y క్రమం: ఆల్కేన్ (+2), ఆల్కీన్ (0), ఆల్కైన్ (-2)!"}
 ];
@@ -298,55 +559,53 @@ CHAPTERS.forEach((c,i)=>{
   chSel.appendChild(o);
 });
 
-// Load saved Google AI Studio key if present
 try { apiKeyInput.value = localStorage.getItem('ll_gemini_key') || ''; } catch(e){}
 apiKeyInput.onchange = ()=>{ try{ localStorage.setItem('ll_gemini_key', apiKeyInput.value.trim()); }catch(e){} };
 
 let playing=false, paused=false, playRunId=0, rafId=null, hasCustomAudio=false;
-let stepIdx=0, sceneIdx=0, subStep=0, curSubText="", stepStartMs=0, stepEstMs=4000, animStart=0;
-const PARTICLES = Array.from({length:30}, ()=>({x:Math.random(), y:Math.random(), r:1.4+Math.random()*2.4, s:0.014+Math.random()*0.028}));
+let stepIdx=0, curStepObj=null, stepStartMs=0, stepEstMs=4500, animStart=0;
+const PARTICLES = Array.from({length:26}, ()=>({x:Math.random(), y:Math.random(), r:1.4+Math.random()*2.2, s:0.014+Math.random()*0.025}));
 
 function getCh(){ return CHAPTERS[+chSel.value]; }
 function getMed(){ return medSel.value; }
 
+// Build rich 14-step full lesson timeline with matched animation per step!
 function buildSteps(c, m){
+  const list = [];
   if(m==='en'){
-    return [
-      {scene:0, sub:0, text:`Welcome students! Today we revise Chapter ${c.n}, ${c.en}. This chapter carries ${c.marks} in Telangana SSC Public Exam.`},
-      {scene:1, sub:0, text:`Concept 1. ${c.enPts[0]}`},
-      {scene:1, sub:1, text:`Concept 2. ${c.enPts[1]}`},
-      {scene:1, sub:2, text:`Concept 3. ${c.enPts[2]}`},
-      {scene:2, sub:0, text:`Must know exam formula. ${c.formula.replace(/\|/g,' and ')}.`},
-      {scene:3, sub:0, text:`${c.enQ[0]}`},
-      {scene:3, sub:1, text:`${c.enQ[1]}`},
-      {scene:3, sub:2, text:`${c.enQ[2]}`},
-      {scene:3, sub:3, text:`${c.enQ[3]}`},
-      {scene:4, sub:0, text:`Quick exam tip. ${c.tipEn} All the best for your SSC Public Exams!`}
-    ];
+    list.push({scene:0, anim:c.introAnim, title:`Chapter ${c.n}: ${c.en}`, body:`Telangana SSC Public Exam Revision (${c.marks})`, text:`Welcome students! Today we revise Chapter ${c.n}, ${c.en}. This chapter carries ${c.marks} in Telangana SSC Public Exam.`});
+    c.topics.forEach((tp,i)=>{
+      list.push({scene:1, anim:tp.anim, title:`Topic ${i+1}: ${tp.enT}`, body:tp.en, text:`Topic ${i+1}, ${tp.enT}. ${tp.en}`});
+    });
+    list.push({scene:2, anim:c.introAnim, title:`Must-Know Exam Formula`, body:c.formula, text:`Must know exam formula. ${c.formula.replace(/\|/g,' and ')}.`});
+    c.qa.forEach((q,i)=>{
+      list.push({scene:3, anim:q.anim, title:`Repeated Exam Q${i+1}`, body:`${q.enQ}\n\n${q.enA}`, text:`Question ${i+1}. ${q.enQ} Answer. ${q.enA}`});
+    });
+    list.push({scene:4, anim:c.introAnim, title:`Memory Trick & Exam Tip`, body:c.tipEn, text:`Quick exam tip. ${c.tipEn} All the best for your SSC Public Exams!`});
+  } else {
+    list.push({scene:0, anim:c.introAnim, title:`పాఠం ${c.n}: ${c.te}`, body:`తెలంగాణ SSC పబ్లిక్ ఎగ్జామ్ రివిజన్ (${c.marks})`, text:`విద్యార్థులారా! ఈరోజు మనం పాఠం ${c.n}, ${c.te} పూర్తిగా నేర్చుకుందాం. ఇది పబ్లిక్ పరీక్షలో ${c.marks} ఇస్తుంది.`});
+    c.topics.forEach((tp,i)=>{
+      list.push({scene:1, anim:tp.anim, title:`అంశం ${i+1}: ${tp.teT}`, body:tp.te, text:`అంశం ${i+1}, ${tp.teT}. ${tp.te}`});
+    });
+    list.push({scene:2, anim:c.introAnim, title:`అతి ముఖ్యమైన సూత్రం`, body:c.formula, text:`అతి ముఖ్యమైన సూత్రం. ${c.formula}.`});
+    c.qa.forEach((q,i)=>{
+      list.push({scene:3, anim:q.anim, title:`పబ్లిక్ ఎగ్జామ్ ప్రశ్న ${i+1}`, body:`${q.teQ}\n\n${q.teA}`, text:`ప్రశ్న ${i+1}. ${q.teQ} జవాబు. ${q.teA}`});
+    });
+    list.push({scene:4, anim:c.introAnim, title:`మెమరీ ట్రిక్ & ఎగ్జామ్ టిప్`, body:c.tipTe, text:`ఎగ్జామ్ టిప్. ${c.tipTe} SSC పబ్లిక్ పరీక్షలకు ఆల్ ది బెస్ట్!`});
   }
-  return [
-    {scene:0, sub:0, text:`విద్యార్థులారా! ఈరోజు మనం పాఠం ${c.n}, ${c.te} నేర్చుకుందాం. ఇది పబ్లిక్ పరీక్షలో ${c.marks} ఇస్తుంది.`},
-    {scene:1, sub:0, text:`మొదటి అంశం. ${c.tePts[0]}`},
-    {scene:1, sub:1, text:`రెండవ అంశం. ${c.tePts[1]}`},
-    {scene:1, sub:2, text:`మూడవ అంశం. ${c.tePts[2]}`},
-    {scene:2, sub:0, text:`అతి ముఖ్యమైన సూత్రం. ${c.formula}`},
-    {scene:3, sub:0, text:`${c.teQ[0]}`},
-    {scene:3, sub:1, text:`${c.teQ[1]}`},
-    {scene:3, sub:2, text:`${c.teQ[2]}`},
-    {scene:3, sub:3, text:`${c.teQ[3]}`},
-    {scene:4, sub:0, text:`ఎగ్జామ్ టిప్. ${c.tipTe} పరీక్షలకు ఆల్ ది బెస్ట్!`}
-  ];
+  return list;
 }
 
 function updateScriptBox(){
   const steps = buildSteps(getCh(), getMed());
   scriptBox.value = steps.map(s=>s.text).join('\n\n');
+  curStepObj = steps[0];
 }
 
 function updateSize(){
   if(ratioSel.value==='9:16'){ cv.width=540; cv.height=960; }
   else { cv.width=960; cv.height=540; }
-  drawFrame(sceneIdx, subStep, 0.5);
+  drawFrame(curStepObj || buildSteps(getCh(), getMed())[0], 0.5);
 }
 
 function setActiveTab(s){ tabs.forEach((b,i)=>b.classList.toggle('active', i===s)); }
@@ -358,22 +617,27 @@ function roundRect(x,y,w,h,r){
 }
 
 function wrapText(text, x, y, maxW, lh){
-  const words=text.split(' '); let line='', cy=y;
-  for(let w of words){
-    const test=line+w+' ';
-    if(ctx.measureText(test).width>maxW && line){
-      ctx.fillText(line.trim(), x, cy); line=w+' '; cy+=lh;
-    } else line=test;
+  const paras = text.split('\n');
+  let cy = y;
+  for(const p of paras){
+    if(!p){ cy += lh*0.5; continue; }
+    const words = p.split(' '); let line = '';
+    for(let w of words){
+      const test = line + w + ' ';
+      if(ctx.measureText(test).width > maxW && line){
+        ctx.fillText(line.trim(), x, cy); line = w + ' '; cy += lh;
+      } else line = test;
+    }
+    if(line){ ctx.fillText(line.trim(), x, cy); cy += lh; }
   }
-  if(line) ctx.fillText(line.trim(), x, cy);
-  return cy+lh;
+  return cy;
 }
 
 function drawParticles(W, H, t){
   ctx.save();
   PARTICLES.forEach(p=>{
     const py = ((p.y - t*p.s)%1 + 1)%1;
-    ctx.fillStyle='rgba(56,189,248,0.20)';
+    ctx.fillStyle='rgba(56,189,248,0.18)';
     ctx.beginPath(); ctx.arc(p.x*W, py*H, p.r, 0, Math.PI*2); ctx.fill();
   });
   ctx.restore();
@@ -386,18 +650,14 @@ function drawStylishWatermark(W, H, t){
   ctx.font = 'italic bold 19px Georgia, "Times New Roman", serif';
   const tw = ctx.measureText(text).width;
   const pillW = tw + 28, pillH = 34;
-  const px = W - pillW - 16, py = H - pillH - 12;
+  const px = W - pillW - 16, py = H - pillH - 10;
 
-  // Soft golden-cyan glow behind pill
   const glow = 0.25 + Math.abs(Math.sin(t * 2.5)) * 0.22;
   ctx.shadowColor = `rgba(250, 204, 21, ${glow})`;
   ctx.shadowBlur = 14;
-
-  // Frosted dark pill
-  ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
   roundRect(px, py, pillW, pillH, 17); ctx.fill();
 
-  // Animated metallic gold-to-cyan border
   const bg = ctx.createLinearGradient(px, py, px + pillW, py + pillH);
   const shift = (Math.sin(t * 2) + 1) / 2;
   bg.addColorStop(0, '#facc15');
@@ -406,77 +666,186 @@ function drawStylishWatermark(W, H, t){
   ctx.strokeStyle = bg; ctx.lineWidth = 1.8;
   roundRect(px, py, pillW, pillH, 17); ctx.stroke();
 
-  // Highlighted signature text
   ctx.shadowBlur = 0;
   const tg = ctx.createLinearGradient(px, py, px + pillW, py);
-  tg.addColorStop(0, '#fef08a');
-  tg.addColorStop(0.55, '#ffffff');
-  tg.addColorStop(1, '#7dd3fc');
-  ctx.fillStyle = tg;
-  ctx.textAlign = 'center';
+  tg.addColorStop(0, '#fef08a'); tg.addColorStop(0.55, '#ffffff'); tg.addColorStop(1, '#7dd3fc');
+  ctx.fillStyle = tg; ctx.textAlign = 'center';
   ctx.fillText(text, px + pillW/2, py + 23);
 
-  // Subtle animated pen-stroke underline
   const ulW = (tw - 10) * (0.65 + Math.sin(t * 3) * 0.35);
-  ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(px + 14, py + 28);
-  ctx.lineTo(px + 14 + ulW, py + 28);
-  ctx.stroke();
+  ctx.strokeStyle = 'rgba(250, 204, 21, 0.78)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(px + 14, py + 28); ctx.lineTo(px + 14 + ulW, py + 28); ctx.stroke();
   ctx.restore();
 }
 
-function drawDiagram(type, cx, cy, t){
+// 20+ CONTEXT-MATCHED SCIENCE ANIMATIONS!
+function drawAnim(type, cx, cy, t){
   ctx.save();
-  if(type==='mirror'||type==='lens'){
+  // Animation Stage Box
+  ctx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+  roundRect(cx - 210, cy - 115, 420, 230, 16); ctx.fill();
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.30)'; ctx.lineWidth = 1.5;
+  roundRect(cx - 210, cy - 115, 420, 230, 16); ctx.stroke();
+
+  if(type==='concave'){
     ctx.strokeStyle='#64748b'; ctx.lineWidth=2; ctx.setLineDash([6,6]);
     ctx.beginPath(); ctx.moveTo(cx-185,cy); ctx.lineTo(cx+185,cy); ctx.stroke(); ctx.setLineDash([]);
-    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=5; ctx.beginPath();
-    if(type==='mirror') ctx.arc(cx-10,cy,105,-0.65,0.65);
-    else ctx.ellipse(cx,cy,20,90,0,0,Math.PI*2);
-    ctx.stroke();
-    const fx = type==='mirror' ? cx-55 : cx+75;
-    const cxPt = type==='mirror' ? cx-125 : cx-75;
-    ctx.fillStyle='#22c55e'; ctx.beginPath(); ctx.arc(fx,cy,6,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(cxPt,cy,5,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#fff'; ctx.font='bold 15px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('F',fx,cy+22); ctx.fillText(type==='mirror'?'C':'F1',cxPt,cy+22);
-    const phase=(t*0.55)%1, hitX=type==='mirror'?cx+84:cx;
-    ctx.lineWidth=3.5;
-    if(phase<0.5){
-      const p=phase/0.5, rx=(cx-170)+p*(hitX-(cx-170));
-      ctx.strokeStyle='#facc15'; ctx.beginPath(); ctx.moveTo(cx-170,cy-44); ctx.lineTo(rx,cy-44); ctx.stroke();
-      ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(rx,cy-44,5,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(cx-10,cy,95,-0.65,0.65); ctx.stroke();
+    ctx.fillStyle='#22c55e'; ctx.beginPath(); ctx.arc(cx-45,cy,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('F',cx-45,cy+22); ctx.fillText('P',cx+98,cy+22);
+    const p=(t*0.55)%1, hitX=cx+76;
+    ctx.lineWidth=3;
+    if(p<0.5){
+      const k=p/0.5, rx=(cx-165)+k*(hitX-(cx-165));
+      ctx.strokeStyle='#facc15'; ctx.beginPath(); ctx.moveTo(cx-165,cy-40); ctx.lineTo(rx,cy-40); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx-165,cy+40); ctx.lineTo(rx,cy+40); ctx.stroke();
     } else {
-      const p=(phase-0.5)/0.5;
-      ctx.strokeStyle='#facc15'; ctx.beginPath(); ctx.moveTo(cx-170,cy-44); ctx.lineTo(hitX,cy-44); ctx.stroke();
-      const endX=type==='mirror'?cx-160:cx+160, endY=type==='mirror'?cy+36:cy+52;
-      const rx=hitX+p*(endX-hitX), ry=(cy-44)+p*(endY-(cy-44));
-      ctx.strokeStyle='#22c55e'; ctx.beginPath(); ctx.moveTo(hitX,cy-44); ctx.lineTo(rx,ry); ctx.stroke();
-      ctx.fillStyle='#4ade80'; ctx.beginPath(); ctx.arc(rx,ry,5,0,Math.PI*2); ctx.fill();
+      const k=(p-0.5)/0.5;
+      ctx.strokeStyle='#facc15'; ctx.beginPath(); ctx.moveTo(cx-165,cy-40); ctx.lineTo(hitX,cy-40); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx-165,cy+40); ctx.lineTo(hitX,cy+40); ctx.stroke();
+      ctx.strokeStyle='#22c55e';
+      ctx.beginPath(); ctx.moveTo(hitX,cy-40); ctx.lineTo(hitX+k*(cx-45-hitX), cy-40+k*(40)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(hitX,cy+40); ctx.lineTo(hitX+k*(cx-45-hitX), cy+40-k*(40)); ctx.stroke();
     }
-  } else if(type==='chem'){
-    const p=(Math.sin(t*2)+1)/2, x1=cx-110+p*55, x2=cx+110-p*55;
-    ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(x1,cy,26,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(x2,cy,26,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#86efac'; ctx.fillText('CONCAVE MIRROR (CONVERGING)', cx, cy+95);
+  } else if(type==='convex'){
+    ctx.strokeStyle='#64748b'; ctx.lineWidth=2; ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.moveTo(cx-185,cy); ctx.lineTo(cx+185,cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(cx+95,cy,95,Math.PI-0.65,Math.PI+0.65); ctx.stroke();
+    ctx.fillStyle='#22c55e'; ctx.beginPath(); ctx.arc(cx+65,cy,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center'; ctx.fillText('F (Virtual)',cx+65,cy+22);
+    const p=(t*0.55)%1;
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx-165,cy-36); ctx.lineTo(cx+2,cy-36); ctx.stroke();
+    ctx.strokeStyle='#f43f5e';
+    ctx.beginPath(); ctx.moveTo(cx+2,cy-36); ctx.lineTo(cx+2-p*130, cy-36-p*55); ctx.stroke();
+    ctx.setLineDash([4,4]); ctx.strokeStyle='#94a3b8';
+    ctx.beginPath(); ctx.moveTo(cx+2,cy-36); ctx.lineTo(cx+65,cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#fde047'; ctx.fillText('CONVEX MIRROR (DIVERGING • WIDE VIEW)', cx, cy+95);
+  } else if(type==='sign'){
+    ctx.strokeStyle='#94a3b8'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(cx-170,cy); ctx.lineTo(cx+170,cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,cy-85); ctx.lineTo(cx,cy+85); ctx.stroke();
+    ctx.font='bold 16px sans-serif'; ctx.textAlign='center';
+    ctx.fillStyle='#f43f5e'; ctx.fillText('← NEGATIVE (-)', cx-95, cy+26);
+    ctx.fillStyle='#22c55e'; ctx.fillText('POSITIVE (+) →', cx+95, cy+26);
+    ctx.fillStyle='#38bdf8'; ctx.fillText('↑ (+Y)', cx+36, cy-60);
+    ctx.fillStyle='#f97316'; ctx.fillText('↓ (-Y)', cx+36, cy+70);
+    const rx = cx - 150 + ((t*90)%140);
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx-155,cy-32); ctx.lineTo(rx,cy-32); ctx.stroke();
+    ctx.fillStyle='#facc15'; ctx.font='bold 13px sans-serif'; ctx.fillText('Incident Light →', cx-80, cy-44);
+  } else if(type==='uses_mirror'){
+    // Car Headlight beam from concave reflector
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=5; ctx.beginPath(); ctx.arc(cx-40,cy,65,Math.PI-0.8,Math.PI+0.8); ctx.stroke();
+    ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(cx-75,cy,9+Math.sin(t*8)*2,0,Math.PI*2); ctx.fill();
+    for(let i=-2;i<=2;i++){
+      const len = 80 + ((t*120)%140);
+      ctx.strokeStyle='rgba(250,204,21,0.85)'; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.moveTo(cx-75,cy); ctx.lineTo(cx-100,cy+i*22); ctx.lineTo(cx-100+len,cy+i*22); ctx.stroke();
+    }
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('HEADLIGHT / TORCH PARALLEL BEAM', cx, cy+95);
+  } else if(type==='balance'){
+    // Animated Balance Scale (LHS = RHS)
+    const tilt = Math.sin(t*2)*0.06;
+    ctx.save(); ctx.translate(cx, cy-10); ctx.rotate(tilt);
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=4; ctx.beginPath(); ctx.moveTo(-110,0); ctx.lineTo(110,0); ctx.stroke();
+    ctx.fillStyle='#22c55e'; roundRect(-140,12,75,38,8); ctx.fill();
+    ctx.fillStyle='#facc15'; roundRect(65,12,75,38,8); ctx.fill();
+    ctx.fillStyle='#0f172a'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('2Mg+O₂',-102,36); ctx.fillText('2MgO',102,36);
+    ctx.restore();
+    ctx.fillStyle='#94a3b8'; ctx.beginPath(); ctx.moveTo(cx,cy-10); ctx.lineTo(cx-24,cy+65); ctx.lineTo(cx+24,cy+65); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#86efac'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('LHS ATOMS = RHS ATOMS (BALANCED)', cx, cy+95);
+  } else if(type==='exo_endo'){
+    // Left: Exothermic (Heat OUT), Right: Endothermic (Heat IN)
+    const r = 22 + (t*25)%28;
+    ctx.fillStyle='#ef4444'; ctx.beginPath(); ctx.arc(cx-95,cy-5,22,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(239,68,68,0.75)'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(cx-95,cy-5,r,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#3b82f6'; ctx.beginPath(); ctx.arc(cx+95,cy-5,22,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='rgba(56,189,248,0.75)'; ctx.beginPath(); ctx.arc(cx+95,cy-5,52-(t*25)%28,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('EXOTHERMIC',cx-95,cy+62); ctx.fillText('(Heat OUT 🔥)',cx-95,cy+80);
+    ctx.fillText('ENDOTHERMIC',cx+95,cy+62); ctx.fillText('(Heat IN ❄️)',cx+95,cy+80);
+  } else if(type==='chem_types'){
+    const p=(Math.sin(t*2)+1)/2;
+    const x1=cx-110+p*55, x2=cx+110-p*55;
+    ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(x1,cy-5,26,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(x2,cy-5,26,0,Math.PI*2); ctx.fill();
     ctx.fillStyle='#fff'; ctx.font='bold 16px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('2Mg',x1,cy+6); ctx.fillText('O₂',x2,cy+6);
-    if(p>0.82){
-      ctx.strokeStyle='#facc15'; ctx.lineWidth=3;
-      ctx.beginPath(); ctx.arc(cx,cy,44+Math.sin(t*12)*6,0,Math.PI*2); ctx.stroke();
-      ctx.fillStyle='#facc15'; ctx.fillText('→ 2MgO + Heat!', cx, cy-62);
-    }
+    ctx.fillText('A',x1,cy+1); ctx.fillText('B',x2,cy+1);
+    ctx.fillStyle='#facc15'; ctx.font='bold 14px sans-serif';
+    ctx.fillText(p>0.65?'COMBINATION: A + B → AB':'REACTANTS COLLIDING...', cx, cy+85);
+  } else if(type==='litmus'){
+    // Beaker with Acid + Blue Litmus turning Red
+    ctx.fillStyle='rgba(239,68,68,0.28)'; roundRect(cx-60,cy-10,120,75,8); ctx.fill();
+    ctx.strokeStyle='#94a3b8'; ctx.lineWidth=3; ctx.strokeRect(cx-60,cy-45,120,110);
+    const dip = Math.sin(t*2)*14;
+    ctx.fillStyle='#3b82f6'; ctx.fillRect(cx-12, cy-85+dip, 24, 55);
+    ctx.fillStyle='#ef4444'; ctx.fillRect(cx-12, cy-30+dip, 24, 50);
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('ACID TURNS BLUE LITMUS RED (ABR)', cx, cy+95);
   } else if(type==='ph'){
     const cols=['#ef4444','#f97316','#f59e0b','#eab308','#84cc16','#22c55e','#14b8a6','#06b6d4','#3b82f6','#6366f1','#8b5cf6'];
-    const bw=28, startX=cx-(cols.length*bw)/2;
+    const bw=30, startX=cx-(cols.length*bw)/2;
     cols.forEach((col,i)=>{ ctx.fillStyle=col; roundRect(startX+i*bw, cy-24, bw-3, 48, 5); ctx.fill(); });
-    const px = startX + ((Math.sin(t*1.4)+1)/2)*(cols.length*bw-10);
+    const px = startX + ((Math.sin(t*1.5)+1)/2)*(cols.length*bw-10);
     ctx.fillStyle='#fff'; ctx.beginPath(); ctx.moveTo(px,cy-32); ctx.lineTo(px-8,cy-48); ctx.lineTo(px+8,cy-48); ctx.closePath(); ctx.fill();
-    ctx.font='bold 15px sans-serif'; ctx.textAlign='center';
-    ctx.fillStyle='#fca5a5'; ctx.fillText('ACID (<7)', startX+42, cy+46);
-    ctx.fillStyle='#86efac'; ctx.fillText('NEUTRAL (7)', cx, cy+46);
-    ctx.fillStyle='#93c5fd'; ctx.fillText('BASE (>7)', startX+cols.length*bw-42, cy+46);
+    ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillStyle='#fca5a5'; ctx.fillText('ACID (<7)', startX+42, cy+52);
+    ctx.fillStyle='#86efac'; ctx.fillText('NEUTRAL (7)', cx, cy+52);
+    ctx.fillStyle='#93c5fd'; ctx.fillText('BASE (>7)', startX+cols.length*bw-42, cy+52);
+  } else if(type==='salts'){
+    // Bubbling reaction flask for Salts / Esterification
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx-24,cy-70); ctx.lineTo(cx-24,cy-25); ctx.lineTo(cx-70,cy+55); ctx.lineTo(cx+70,cy+55); ctx.lineTo(cx+24,cy-25); ctx.lineTo(cx+24,cy-70); ctx.stroke();
+    ctx.fillStyle='rgba(34,197,94,0.35)'; ctx.beginPath(); ctx.moveTo(cx-46,cy+15); ctx.lineTo(cx-68,cy+53); ctx.lineTo(cx+68,cy+53); ctx.lineTo(cx+46,cy+15); ctx.closePath(); ctx.fill();
+    for(let i=0;i<7;i++){
+      const by = cy+45 - ((t*55+i*20)%95);
+      ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(cx-24+i*8, by, 4, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle='#86efac'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('CHEMICAL SALT / ESTER REACTION', cx, cy+95);
+  } else if(type==='lens'){
+    ctx.strokeStyle='#64748b'; ctx.lineWidth=2; ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.moveTo(cx-185,cy); ctx.lineTo(cx+185,cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=4; ctx.beginPath(); ctx.ellipse(cx,cy,18,82,0,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#22c55e'; ctx.beginPath(); ctx.arc(cx+95,cy,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center'; ctx.fillText('F2',cx+95,cy+22);
+    const p=(t*0.55)%1;
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx-165,cy-36); ctx.lineTo(cx,cy-36); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx-165,cy+36); ctx.lineTo(cx,cy+36); ctx.stroke();
+    ctx.strokeStyle='#22c55e';
+    ctx.beginPath(); ctx.moveTo(cx,cy-36); ctx.lineTo(cx+p*145, cy-36+p*55); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx,cy+36); ctx.lineTo(cx+p*145, cy+36-p*55); ctx.stroke();
+    ctx.fillStyle='#86efac'; ctx.fillText('CONVEX LENS (CONVERGING)', cx, cy+95);
+  } else if(type==='concave_lens'){
+    ctx.strokeStyle='#64748b'; ctx.lineWidth=2; ctx.setLineDash([6,6]);
+    ctx.beginPath(); ctx.moveTo(cx-185,cy); ctx.lineTo(cx+185,cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(cx-16,cy-78); ctx.quadraticCurveTo(cx-2,cy,cx-16,cy+78); ctx.lineTo(cx+16,cy+78); ctx.quadraticCurveTo(cx+2,cy,cx+16,cy-78); ctx.closePath(); ctx.stroke();
+    const p=(t*0.55)%1;
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx-165,cy-32); ctx.lineTo(cx,cy-32); ctx.stroke();
+    ctx.strokeStyle='#f43f5e';
+    ctx.beginPath(); ctx.moveTo(cx,cy-32); ctx.lineTo(cx+p*145, cy-32-p*45); ctx.stroke();
+    ctx.fillStyle='#fca5a5'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('CONCAVE LENS (DIVERGING)', cx, cy+95);
+  } else if(type==='eye_defect'){
+    // Eyeball + Retina focus
+    ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(cx+25,cy,70,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.ellipse(cx-42,cy,9,28,0,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=2.5;
+    const focusX = cx + 45 + Math.sin(t*2)*24;
+    ctx.beginPath(); ctx.moveTo(cx-160,cy-22); ctx.lineTo(cx-42,cy-22); ctx.lineTo(focusX,cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx-160,cy+22); ctx.lineTo(cx-42,cy+22); ctx.lineTo(focusX,cy); ctx.stroke();
+    ctx.fillStyle='#22c55e'; ctx.beginPath(); ctx.arc(focusX,cy,5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('HUMAN EYE LENS & RETINA FOCUS', cx, cy+95);
   } else if(type==='eye'){
     ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=3;
     ctx.beginPath(); ctx.moveTo(cx,cy-68); ctx.lineTo(cx-68,cy+52); ctx.lineTo(cx+68,cy+52); ctx.closePath(); ctx.stroke();
@@ -487,37 +856,93 @@ function drawDiagram(type, cx, cy, t){
       ctx.strokeStyle=col; ctx.lineWidth=3;
       ctx.beginPath(); ctx.moveTo(cx+32,cy-12+i*5); ctx.lineTo(cx+170,cy-35+i*14+sway); ctx.stroke();
     });
-    ctx.fillStyle='#fde047'; ctx.font='bold 15px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('DISPERSION (VIBGYOR)', cx, cy+78);
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('PRISM DISPERSION (VIBGYOR)', cx, cy+95);
+  } else if(type==='scattering'){
+    // Blue sky scattering rays from N2/O2 molecule
+    ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(cx,cy,22,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#0f172a'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center'; ctx.fillText('N₂/O₂',cx,cy+5);
+    for(let i=0;i<10;i++){
+      const ang = i*(Math.PI*2/10) + t*0.4;
+      const len = 35 + ((t*40+i*10)%45);
+      ctx.strokeStyle='#60a5fa'; ctx.lineWidth=2.5;
+      ctx.beginPath(); ctx.moveTo(cx+Math.cos(ang)*24, cy+Math.sin(ang)*24);
+      ctx.lineTo(cx+Math.cos(ang)*(24+len), cy+Math.sin(ang)*(24+len)); ctx.stroke();
+    }
+    ctx.fillStyle='#93c5fd'; ctx.font='bold 14px sans-serif'; ctx.fillText('BLUE LIGHT SCATTERING', cx, cy+95);
   } else if(type==='atom'||type==='carbon'){
-    const pulse=17+Math.sin(t*4)*3;
+    const pulse=16+Math.sin(t*4)*3;
     ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(cx,cy,pulse,0,Math.PI*2); ctx.fill();
     for(let i=0;i<3;i++){
       ctx.save(); ctx.translate(cx,cy); ctx.rotate(i*Math.PI/3 + t*0.5);
       ctx.beginPath(); ctx.strokeStyle='rgba(56,189,248,0.8)'; ctx.lineWidth=2.5;
-      ctx.ellipse(0,0,100,34,0,0,Math.PI*2); ctx.stroke();
-      const ex=Math.cos(t*2.8+i*2)*100, ey=Math.sin(t*2.8+i*2)*34;
-      ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(ex,ey,6.5,0,Math.PI*2); ctx.fill();
+      ctx.ellipse(0,0,96,32,0,0,Math.PI*2); ctx.stroke();
+      const ex=Math.cos(t*2.8+i*2)*96, ey=Math.sin(t*2.8+i*2)*32;
+      ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(ex,ey,6,0,Math.PI*2); ctx.fill();
       ctx.restore();
     }
+    ctx.fillStyle='#7dd3fc'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText(type==='carbon'?'CARBON TETRAVALENCY (6e⁻)':'ATOMIC SHELLS (2n²)', cx, cy+95);
+  } else if(type==='quantum'){
+    // s (sphere) + p (dumbbell) orbitals
+    ctx.fillStyle='rgba(56,189,248,0.4)'; ctx.beginPath(); ctx.arc(cx-90,cy,38+Math.sin(t*3)*4,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; ctx.stroke();
+    ctx.save(); ctx.translate(cx+75,cy); ctx.rotate(Math.sin(t)*0.25);
+    ctx.fillStyle='rgba(244,63,94,0.45)';
+    ctx.beginPath(); ctx.ellipse(-36,0,34,18,0,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(36,0,34,18,0,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+    ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('s-orbital (Sphere)',cx-90,cy+75); ctx.fillText('p-orbital (Dumbbell)',cx+75,cy+75);
+  } else if(type==='aufbau'){
+    const orbs=['1s','2s','2p','3s','3p','4s','3d'];
+    const cur = Math.floor(t*1.6)%orbs.length;
+    orbs.forEach((o,i)=>{
+      const x = cx - 150 + i*50;
+      ctx.fillStyle = i<=cur ? '#22c55e' : '#334155';
+      roundRect(x-18, cy-20, 36, 40, 8); ctx.fill();
+      ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+      ctx.fillText(o, x, cy+5);
+    });
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.fillText('AUFBAU ORDER: LOWEST (n+l) FIRST', cx, cy+75);
   } else if(type==='periodic'){
     const activeC=Math.floor(t*2)%6, activeR=Math.floor(t*1.2)%4;
     for(let r=0;r<4;r++) for(let c=0;c<6;c++){
       ctx.fillStyle=(r===activeR||c===activeC)?'rgba(56,189,248,0.65)':'rgba(51,65,85,0.65)';
-      roundRect(cx-126+c*43, cy-64+r*34, 36, 28, 5); ctx.fill();
+      roundRect(cx-126+c*43, cy-72+r*34, 36, 28, 5); ctx.fill();
     }
-    ctx.fillStyle='#facc15'; ctx.font='bold 15px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('Size ↓ Period  |  Size ↑ Group', cx, cy+90);
+    ctx.fillStyle='#facc15'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('18 GROUPS • 7 PERIODS (MODERN LAW)', cx, cy+95);
+  } else if(type==='atom_size'){
+    // Shrinking across period
+    for(let i=0;i<5;i++){
+      const r = 34 - i*5 + Math.sin(t*3+i)*2;
+      ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(cx-120+i*60, cy-10, r, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('ACROSS PERIOD: SIZE DECREASES →', cx, cy+75);
   } else if(type==='bond'){
     ctx.strokeStyle='#38bdf8'; ctx.lineWidth=3;
-    ctx.beginPath(); ctx.arc(cx-75,cy,44,0,Math.PI*2); ctx.stroke();
-    ctx.beginPath(); ctx.arc(cx+75,cy,44,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx-75,cy,42,0,Math.PI*2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx+75,cy,42,0,Math.PI*2); ctx.stroke();
     ctx.fillStyle='#fff'; ctx.font='bold 18px sans-serif'; ctx.textAlign='center';
     ctx.fillText('Na⁺',cx-75,cy+6); ctx.fillText('Cl⁻',cx+75,cy+6);
-    const p=(t*0.7)%1, ex=(cx-31)+p*62;
-    ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(ex,cy-28-Math.sin(p*Math.PI)*22,7,0,Math.PI*2); ctx.fill();
-    ctx.fillStyle='#86efac'; ctx.font='bold 14px sans-serif'; ctx.fillText('e⁻ transfer (Ionic Bond)', cx, cy+72);
-  } else if(type==='circuit'||type==='magnet'){
+    const p=(t*0.7)%1, ex=(cx-33)+p*66;
+    ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(ex,cy-26-Math.sin(p*Math.PI)*20,7,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#86efac'; ctx.font='bold 14px sans-serif'; ctx.fillText('IONIC BOND: ELECTRON TRANSFER', cx, cy+85);
+  } else if(type==='covalent'){
+    // Overlapping covalent circles sharing electron pair
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(cx-36,cy,50,0,Math.PI*2); ctx.stroke();
+    ctx.strokeStyle='#22c55e';
+    ctx.beginPath(); ctx.arc(cx+36,cy,50,0,Math.PI*2); ctx.stroke();
+    const dy = Math.sin(t*4)*14;
+    ctx.fillStyle='#facc15';
+    ctx.beginPath(); ctx.arc(cx,cy-12+dy,6,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx,cy+12-dy,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('COVALENT BOND: ELECTRON SHARING', cx, cy+88);
+  } else if(type==='circuit'){
     ctx.strokeStyle='#38bdf8'; ctx.lineWidth=4; roundRect(cx-120,cy-52,240,104,14); ctx.stroke();
     for(let i=0;i<6;i++){
       const p=((t*0.35+i/6)%1)*4; let ex,ey;
@@ -526,8 +951,73 @@ function drawDiagram(type, cx, cy, t){
       ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(ex,ey,6,0,Math.PI*2); ctx.fill();
     }
     ctx.fillStyle='#22c55e'; ctx.font='bold 22px sans-serif'; ctx.textAlign='center';
-    ctx.fillText(type==='circuit'?'V = I × R':'N   ⇄   S', cx, cy+8);
+    ctx.fillText('V = I × R', cx, cy+8);
+  } else if(type==='vi_graph'){
+    ctx.strokeStyle='#94a3b8'; ctx.lineWidth=2.5;
+    ctx.beginPath(); ctx.moveTo(cx-110,cy+65); ctx.lineTo(cx-110,cy-75); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx-110,cy+65); ctx.lineTo(cx+125,cy+65); ctx.stroke();
+    const p=(t*0.5)%1;
+    ctx.strokeStyle='#22c55e'; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(cx-110,cy+65); ctx.lineTo(cx-110+p*210, cy+65-p*125); ctx.stroke();
+    ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('V',cx-128,cy-62); ctx.fillText('I',cx+138,cy+70);
+    ctx.fillStyle='#86efac'; ctx.fillText('OHMIC CONDUCTOR: STRAIGHT LINE (V ∝ I)', cx, cy+95);
+  } else if(type==='parallel'){
+    ctx.strokeStyle='#38bdf8'; ctx.lineWidth=3;
+    ctx.strokeRect(cx-110,cy-55,220,110);
+    ctx.beginPath(); ctx.moveTo(cx-110,cy); ctx.lineTo(cx+110,cy); ctx.stroke();
+    const glow = 0.6 + Math.sin(t*5)*0.35;
+    [-55,0,55].forEach(dy=>{
+      ctx.fillStyle=`rgba(250,204,21,${glow})`;
+      ctx.beginPath(); ctx.arc(cx,cy+dy,13,0,Math.PI*2); ctx.fill();
+    });
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('PARALLEL WIRING (220V EACH)', cx, cy+95);
+  } else if(type==='magnet'){
+    ctx.fillStyle='#ef4444'; roundRect(cx-100,cy-24,100,48,6); ctx.fill();
+    ctx.fillStyle='#3b82f6'; roundRect(cx,cy-24,100,48,6); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 20px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('N',cx-50,cy+7); ctx.fillText('S',cx+50,cy+7);
+    ctx.strokeStyle='rgba(250,204,21,0.75)'; ctx.lineWidth=2;
+    for(let i=1;i<=2;i++){
+      ctx.beginPath(); ctx.ellipse(cx,cy,100+i*18,44+i*18+Math.sin(t*3)*4,0,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.fillStyle='#86efac'; ctx.font='bold 14px sans-serif'; ctx.fillText('MAGNETIC FIELD & FLUX LINES', cx, cy+95);
+  } else if(type==='motor'){
+    // Rotating armature coil between N and S poles
+    ctx.fillStyle='#ef4444'; roundRect(cx-155,cy-35,48,70,8); ctx.fill();
+    ctx.fillStyle='#3b82f6'; roundRect(cx+107,cy-35,48,70,8); ctx.fill();
+    ctx.fillStyle='#fff'; ctx.font='bold 20px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('N',cx-131,cy+7); ctx.fillText('S',cx+131,cy+7);
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(Math.cos(t*3), 1);
+    ctx.strokeStyle='#facc15'; ctx.lineWidth=5; ctx.strokeRect(-55,-42,110,84);
+    ctx.restore();
+    ctx.fillStyle='#fde047'; ctx.font='bold 14px sans-serif'; ctx.fillText('ROTATING COIL (MOTOR / GENERATOR)', cx, cy+95);
+  } else if(type==='froth'){
+    // Froth Flotation bubbles lifting sulphide ore
+    ctx.fillStyle='rgba(56,189,248,0.22)'; roundRect(cx-110,cy-45,220,105,10); ctx.fill();
+    ctx.strokeStyle='#94a3b8'; ctx.lineWidth=2.5; roundRect(cx-110,cy-45,220,105,10); ctx.stroke();
+    for(let i=0;i<10;i++){
+      const by = cy+50 - ((t*50+i*18)%90);
+      ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(cx-85+i*19, by, 6, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle='#86efac'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('FROTH FLOTATION (SULPHIDE ORES)', cx, cy+95);
+  } else if(type==='micelle'){
+    // Soap Micelle trapping central oil droplet
+    ctx.fillStyle='#facc15'; ctx.beginPath(); ctx.arc(cx,cy,22,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#0f172a'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.fillText('OIL',cx,cy+4);
+    for(let i=0;i<12;i++){
+      const ang = i*(Math.PI*2/12) + t*0.3;
+      const x1=cx+Math.cos(ang)*24, y1=cy+Math.sin(ang)*24;
+      const x2=cx+Math.cos(ang)*64, y2=cy+Math.sin(ang)*64;
+      ctx.strokeStyle='#e2e8f0'; ctx.lineWidth=2.5;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+      ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.arc(x2,y2,6,0,Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle='#7dd3fc'; ctx.font='bold 14px sans-serif'; ctx.fillText('SOAP MICELLE (TRAPS OIL & DIRT)', cx, cy+95);
   } else {
+    // Metallurgy Furnace
     ctx.fillStyle='#334155'; roundRect(cx-65,cy-55,130,110,16); ctx.fill();
     const glow=0.55+Math.sin(t*6)*0.25;
     ctx.fillStyle=`rgba(249,115,22,${glow})`; roundRect(cx-48,cy-35,96,75,10); ctx.fill();
@@ -535,126 +1025,95 @@ function drawDiagram(type, cx, cy, t){
       const sy=cy+20-((t*60+i*18)%80);
       ctx.fillStyle='#fde047'; ctx.beginPath(); ctx.arc(cx-30+i*9, sy, 3.5, 0, Math.PI*2); ctx.fill();
     }
-    ctx.fillStyle='#fff'; ctx.font='bold 15px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('THERMITE / SMELTING', cx, cy+78);
+    ctx.fillStyle='#fff'; ctx.font='bold 14px sans-serif'; ctx.textAlign='center';
+    ctx.fillText('METALLURGY / THERMITE FURNACE', cx, cy+95);
   }
   ctx.restore();
 }
 
-function drawSubtitles(W, H){
-  if(subSel.value==='voice' || !curSubText) return;
-  const isPort=H>W, pad=20, boxW=W-pad*2, boxH=isPort?102:70, boxY=H-boxH-56;
+function drawSubtitles(W, H, text){
+  if(subSel.value==='voice' || !text) return;
+  const isPort=H>W, pad=18, boxW=W-pad*2, boxH=isPort?98:68, boxY=H-boxH-52;
   ctx.save();
-  ctx.fillStyle='rgba(2, 6, 23, 0.86)'; roundRect(pad,boxY,boxW,boxH,14); ctx.fill();
+  ctx.fillStyle='rgba(2, 6, 23, 0.88)'; roundRect(pad,boxY,boxW,boxH,14); ctx.fill();
   ctx.strokeStyle='rgba(56, 189, 248, 0.55)'; ctx.lineWidth=1.8; roundRect(pad,boxY,boxW,boxH,14); ctx.stroke();
 
   const elapsed=performance.now()-stepStartMs;
   const ratio=Math.max(0,Math.min(1,elapsed/Math.max(1200,stepEstMs)));
-  const words=curSubText.split(' ');
+  const words=text.split(' ');
   const activeWordIdx=Math.min(words.length-1,Math.floor(ratio*words.length));
-  const winSize=isPort?10:14, winStart=Math.floor(activeWordIdx/winSize)*winSize;
+  const winSize=isPort?10:15, winStart=Math.floor(activeWordIdx/winSize)*winSize;
   const slice=words.slice(winStart,winStart+winSize);
 
-  ctx.font=`bold ${isPort?19:17}px sans-serif`; ctx.textAlign='left';
-  let x=pad+16, y=boxY+(isPort?34:28), maxX=pad+boxW-16;
+  ctx.font=`bold ${isPort?18:16}px sans-serif`; ctx.textAlign='left';
+  let x=pad+14, y=boxY+(isPort?33:27), maxX=pad+boxW-14;
   slice.forEach((w,idx)=>{
     const globalIdx=winStart+idx, measure=ctx.measureText(w+' ').width;
-    if(x+measure>maxX){ x=pad+16; y+=(isPort?27:25); }
+    if(x+measure>maxX){ x=pad+14; y+=(isPort?26:24); }
     ctx.fillStyle=globalIdx===activeWordIdx?'#facc15':(globalIdx<activeWordIdx?'#38bdf8':'#e2e8f0');
     ctx.fillText(w+' ', x, y); x+=measure;
   });
   ctx.restore();
 }
 
-function drawFrame(idx, sub, t){
-  const W=cv.width, H=cv.height, c=getCh(), m=getMed(), isPort=H>W;
+function drawFrame(step, t){
+  if(!step) return;
+  const W=cv.width, H=cv.height, c=getCh(), isPort=H>W;
   const grads=[['#0f172a','#1e1b4b'],['#0c192c','#0f2942'],['#1a1333','#0f172a'],['#1e112a','#0f172a'],['#062c22','#0f172a']];
   const g=ctx.createLinearGradient(0,0,0,H);
-  g.addColorStop(0,grads[idx][0]); g.addColorStop(1,grads[idx][1]);
+  g.addColorStop(0,grads[step.scene][0]); g.addColorStop(1,grads[step.scene][1]);
   ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
 
   drawParticles(W, H, t);
 
   // Header Bar
-  ctx.fillStyle='rgba(56,189,248,0.16)'; roundRect(22,20,W-44,48,12); ctx.fill();
-  ctx.fillStyle='#38bdf8'; ctx.font='bold 17px sans-serif'; ctx.textAlign='left';
-  ctx.fillText(`TS SSC 10th PS • CH ${c.n}`, 36, 50);
+  ctx.fillStyle='rgba(56,189,248,0.16)'; roundRect(20,18,W-40,46,12); ctx.fill();
+  ctx.fillStyle='#38bdf8'; ctx.font='bold 16px sans-serif'; ctx.textAlign='left';
+  ctx.fillText(`TS SSC 10th PS • CH ${c.n}`, 34, 47);
   ctx.fillStyle='#facc15'; ctx.textAlign='right';
-  ctx.fillText(c.marks, W-36, 50);
+  ctx.fillText(c.marks, W-34, 47);
 
   ctx.textAlign='left';
-  const pad=28, maxW=W-pad*2;
+  const pad=24;
 
-  if(idx===0){
-    ctx.fillStyle='#22c55e'; ctx.font='bold 19px sans-serif';
-    ctx.fillText(m==='en'?'PUBLIC EXAM REVISION':'పబ్లిక్ ఎగ్జామ్ రివిజన్', pad, 112);
-    ctx.fillStyle='#fff'; ctx.font=`bold ${isPort?31:26}px sans-serif`;
-    wrapText(m==='en'?c.en:c.te, pad, 158, maxW, 38);
-    drawDiagram(c.diag, W/2, isPort?460:285, t);
-    const sc=0.97+Math.sin(t*4)*0.03;
-    ctx.save(); ctx.translate(W/2, isPort?665:390); ctx.scale(sc,sc);
-    ctx.fillStyle='rgba(34,197,94,0.22)'; roundRect(-170,-22,340,44,22); ctx.fill();
-    ctx.fillStyle='#86efac'; ctx.font='bold 17px sans-serif'; ctx.textAlign='center';
-    ctx.fillText(m==='en'?'Slow-Learner Friendly Notes':'వెనుకబడిన విద్యార్థుల కోసం సులభ నోట్స్', 0, 6);
-    ctx.restore();
-  } else if(idx===1){
-    ctx.fillStyle='#38bdf8'; ctx.font='bold 22px sans-serif';
-    ctx.fillText(m==='en'?'CORE CONCEPTS':'ముఖ్యమైన అంశాలు', pad, 112);
-    const pts=m==='en'?c.enPts:c.tePts; let y=140;
-    pts.forEach((p,i)=>{
-      if(i>sub) return;
-      const active=(i===sub), cardH=isPort?130:76;
-      ctx.fillStyle=active?'rgba(56,189,248,0.22)':'rgba(30,41,59,0.65)';
-      roundRect(pad,y,maxW,cardH,14); ctx.fill();
-      if(active){ ctx.strokeStyle='#38bdf8'; ctx.lineWidth=2.5; roundRect(pad,y,maxW,cardH,14); ctx.stroke(); }
-      ctx.fillStyle=active?'#fff':'#94a3b8';
-      ctx.font=`${active?'bold ':''}${isPort?19:16}px sans-serif`;
-      wrapText(`${i+1}. ${p}`, pad+16, y+34, maxW-32, 26);
-      y+=cardH+14;
-    });
-  } else if(idx===2){
-    ctx.fillStyle='#facc15'; ctx.font='bold 22px sans-serif';
-    ctx.fillText(m==='en'?'MUST-KNOW FORMULA':'అతి ముఖ్యమైన సూత్రం', pad, 116);
-    const glow=0.14+Math.abs(Math.sin(t*3))*0.12;
-    ctx.fillStyle=`rgba(250,204,21,${glow})`; roundRect(pad,145,maxW,98,16); ctx.fill();
-    ctx.strokeStyle='#facc15'; ctx.lineWidth=2.5; roundRect(pad,145,maxW,98,16); ctx.stroke();
-    ctx.fillStyle='#fff'; ctx.font=`bold ${isPort?21:24}px monospace`; ctx.textAlign='center';
-    ctx.fillText(c.formula, W/2, 202);
-    drawDiagram(c.diag, W/2, isPort?470:330, t);
-  } else if(idx===3){
-    ctx.fillStyle='#f43f5e'; ctx.font='bold 22px sans-serif';
-    ctx.fillText(m==='en'?'REPEATED PUBLIC EXAM Q&A':'గత పబ్లిక్ పరీక్షల ప్రశ్నలు', pad, 112);
-    const qs=m==='en'?c.enQ:c.teQ; let y=136;
-    qs.forEach((line,i)=>{
-      if(i>sub) return;
-      const isQ=(i%2===0), active=(i===sub), cardH=isPort?(isQ?95:108):64;
-      ctx.fillStyle=isQ?(active?'rgba(250,204,21,0.22)':'rgba(250,204,21,0.10)')
-                       :(active?'rgba(34,197,94,0.22)':'rgba(34,197,94,0.10)');
-      roundRect(pad,y,maxW,cardH,12); ctx.fill();
-      if(active){ ctx.strokeStyle=isQ?'#facc15':'#22c55e'; ctx.lineWidth=2.5; roundRect(pad,y,maxW,cardH,12); ctx.stroke(); }
-      ctx.fillStyle=isQ?'#fde047':'#dcfce7';
-      ctx.font=`${isQ?'bold ':''}${isPort?18:15}px sans-serif`;
-      wrapText(line, pad+14, y+29, maxW-28, 24);
-      y+=cardH+(isQ?8:12);
-    });
+  if(isPort){
+    // PORTRAIT SPLIT-STAGE: Top = Topic Text Card, Middle = Matched Live Animation!
+    const titleColor = ['#22c55e','#38bdf8','#facc15','#f43f5e','#22c55e'][step.scene];
+    ctx.fillStyle=titleColor; ctx.font='bold 21px sans-serif';
+    wrapText(step.title, pad, 102, W-pad*2, 28);
+
+    ctx.fillStyle='rgba(30,41,59,0.78)';
+    roundRect(pad, 142, W-pad*2, 265, 16); ctx.fill();
+    ctx.strokeStyle=titleColor; ctx.lineWidth=2;
+    roundRect(pad, 142, W-pad*2, 265, 16); ctx.stroke();
+
+    ctx.fillStyle='#f8fafc';
+    ctx.font = step.scene===2 ? 'bold 21px monospace' : 'bold 20px sans-serif';
+    wrapText(step.body, pad+18, 182, W-pad*2-36, 30);
+
+    // MATCHED LIVE ANIMATION DIRECTLY BELOW TEXT!
+    drawAnim(step.anim, W/2, 575, t);
   } else {
-    for(let i=0;i<18;i++){
-      const cxp=(W/18)*i+Math.sin(t*2+i)*14, cyp=((t*65+i*55)%(H-230))+65;
-      ctx.fillStyle=['#facc15','#38bdf8','#22c55e','#f43f5e'][i%4]; ctx.fillRect(cxp,cyp,8,8);
-    }
-    ctx.fillStyle='#22c55e'; ctx.font='bold 24px sans-serif';
-    ctx.fillText(m==='en'?'MEMORY TRICK & EXAM TIP':'మెమరీ ట్రిక్ & ఎగ్జామ్ టిప్', pad, 136);
-    ctx.fillStyle='rgba(34,197,94,0.18)'; roundRect(pad,168,maxW,170,16); ctx.fill();
-    ctx.strokeStyle='#22c55e'; ctx.lineWidth=3; roundRect(pad,168,maxW,170,16); ctx.stroke();
-    ctx.fillStyle='#fff'; ctx.font=`bold ${isPort?22:20}px sans-serif`;
-    wrapText(m==='en'?c.tipEn:c.tipTe, pad+18, 222, maxW-36, 32);
-    ctx.fillStyle='#38bdf8'; ctx.font='bold 25px sans-serif'; ctx.textAlign='center';
-    ctx.fillText(m==='en'?'All the Best for SSC Exams!':'SSC పబ్లిక్ పరీక్షలకు ఆల్ ది బెస్ట్!', W/2, isPort?470:370);
+    // LANDSCAPE SPLIT-STAGE: Left = Topic Text Card, Right = Matched Live Animation!
+    const titleColor = ['#22c55e','#38bdf8','#facc15','#f43f5e','#22c55e'][step.scene];
+    ctx.fillStyle=titleColor; ctx.font='bold 20px sans-serif';
+    wrapText(step.title, pad, 100, 445, 26);
+
+    ctx.fillStyle='rgba(30,41,59,0.78)';
+    roundRect(pad, 134, 450, 240, 16); ctx.fill();
+    ctx.strokeStyle=titleColor; ctx.lineWidth=2;
+    roundRect(pad, 134, 450, 240, 16); ctx.stroke();
+
+    ctx.fillStyle='#f8fafc';
+    ctx.font = step.scene===2 ? 'bold 19px monospace' : 'bold 18px sans-serif';
+    wrapText(step.body, pad+16, 170, 418, 27);
+
+    drawAnim(step.anim, 725, 245, t);
   }
 
-  drawSubtitles(W, H);
+  drawSubtitles(W, H, step.text);
   drawStylishWatermark(W, H, t);
-  setActiveTab(idx);
+  setActiveTab(step.scene);
 }
 
 // Convert Gemini raw PCM (24kHz 16-bit mono) base64 to playable WAV Blob URL
@@ -671,12 +1130,10 @@ function pcmBase64ToWavUrl(b64){
   return URL.createObjectURL(new Blob([buf], {type:'audio/wav'}));
 }
 
-// Clean math symbols so Gemini TTS never returns empty audio
 function cleanForTTS(t){
   return t.replace(/\|/g, ', ').replace(/→/g, ' gives ').replace(/\n+/g, '. ').replace(/1\/f/g, '1 by f').replace(/1\/u/g, '1 by u').replace(/1\/v/g, '1 by v');
 }
 
-// Google AI Studio (Gemini TTS) Generator with automatic model fallback
 document.getElementById('genAiBtn').onclick = async ()=>{
   const key = apiKeyInput.value.trim();
   if(!key){ alert('Please paste your Google AI Studio API key first!'); return; }
@@ -702,26 +1159,19 @@ document.getElementById('genAiBtn').onclick = async ()=>{
       const data = await res.json();
       if(data?.error?.message){ lastErr = `${model}: ${data.error.message}`; continue; }
       const audioPart = data?.candidates?.[0]?.content?.parts?.find(p=>p.inlineData?.data);
-      if(!audioPart){
-        const reason = data?.candidates?.[0]?.finishReason || 'empty response';
-        lastErr = `${model} (${reason})`;
-        continue;
-      }
+      if(!audioPart){ lastErr = `${model} (${data?.candidates?.[0]?.finishReason || 'empty'})`; continue; }
       customAudio.src = pcmBase64ToWavUrl(audioPart.inlineData.data);
       hasCustomAudio = true;
-      aiInfo.textContent = `✅ Google AI Studio Voice (${voiceName} • ${model}) ready! Tap ▶ Play.`;
+      aiInfo.textContent = `✅ Google AI Studio Voice (${voiceName}) ready! Tap ▶ Play.`;
       st.textContent = 'Google AI Studio voiceover loaded! Tap ▶ Play.';
       return;
-    } catch(e){
-      lastErr = e.message;
-    }
+    } catch(e){ lastErr = e.message; }
   }
   aiInfo.textContent = '❌ Error: ' + lastErr;
 };
 
 audioFile.onchange = e=>{
-  const f = e.target.files[0];
-  if(!f) return;
+  const f = e.target.files[0]; if(!f) return;
   customAudio.src = URL.createObjectURL(f);
   hasCustomAudio = true;
   audioInfo.textContent = `✅ Loaded: ${f.name}`;
@@ -740,14 +1190,14 @@ function speakBuiltIn(text){
   return new Promise(async resolve=>{
     const rate = parseFloat(spdSel.value);
     stepStartMs = performance.now();
-    stepEstMs = Math.max(2400, (text.split(' ').length / (2.3 * rate)) * 1000);
+    stepEstMs = Math.max(2600, (text.split(' ').length / (2.2 * rate)) * 1000);
     if(subSel.value==='sub'){ setTimeout(resolve, stepEstMs); return; }
 
     const lang = getMed()==='en' ? 'en-IN' : 'te-IN';
     const nativeTTS = window.Capacitor?.Plugins?.TextToSpeech;
     if(nativeTTS){
       try { await nativeTTS.stop(); await nativeTTS.speak({text, lang, rate, pitch:1.0, volume:1.0}); } catch(e){}
-      setTimeout(resolve, 350); return;
+      setTimeout(resolve, 400); return;
     }
     if(!('speechSynthesis' in window)){ setTimeout(resolve, stepEstMs); return; }
     window.speechSynthesis.cancel();
@@ -756,8 +1206,8 @@ function speakBuiltIn(text){
     const voices = window.speechSynthesis.getVoices();
     const v = voices.find(x=>x.lang.toLowerCase()===lang.toLowerCase()) || voices.find(x=>x.lang.toLowerCase().startsWith(lang.slice(0,2)));
     if(v) u.voice = v;
-    u.onend = ()=> setTimeout(resolve, 350);
-    u.onerror = ()=> setTimeout(resolve, 350);
+    u.onend = ()=> setTimeout(resolve, 400);
+    u.onerror = ()=> setTimeout(resolve, 400);
     window.speechSynthesis.speak(u);
   });
 }
@@ -771,22 +1221,19 @@ function stopVoiceOnly(){
 function animLoop(ts){
   if(!playing || paused) return;
   if(!animStart) animStart=ts;
-  // If playing Custom or Google AI Studio audio, sync scenes & subtitles to audio.currentTime!
   if((voMode.value==='custom' || voMode.value==='aistudio') && hasCustomAudio && customAudio.duration){
     const steps = buildSteps(getCh(), getMed());
     const frac = Math.min(0.999, customAudio.currentTime / customAudio.duration);
     const idx = Math.floor(frac * steps.length);
-    if(idx !== stepIdx || !curSubText){
+    if(idx !== stepIdx || !curStepObj){
       stepIdx = idx;
-      sceneIdx = steps[idx].scene;
-      subStep = steps[idx].sub;
-      curSubText = steps[idx].text;
+      curStepObj = steps[idx];
       stepStartMs = performance.now();
       stepEstMs = (customAudio.duration / steps.length) * 1000;
     }
     prog.style.width = (frac * 100) + '%';
   }
-  drawFrame(sceneIdx, subStep, (ts-animStart)/1000);
+  drawFrame(curStepObj, (ts-animStart)/1000);
   rafId = requestAnimationFrame(animLoop);
 }
 
@@ -801,7 +1248,6 @@ async function runFromStep(startIndex){
   if(rafId) cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(animLoop);
 
-  // Mode 2 & 3: Custom Audio or Google AI Studio Audio
   if(voMode.value==='custom' || voMode.value==='aistudio'){
     if(!hasCustomAudio){
       alert(voMode.value==='custom' ? 'Please upload an audio file first!' : 'Please tap "Generate Voice" first!');
@@ -810,27 +1256,25 @@ async function runFromStep(startIndex){
     customAudio.playbackRate = parseFloat(spdSel.value);
     if(customAudio.duration) customAudio.currentTime = (startIndex / steps.length) * customAudio.duration;
     customAudio.play();
-    st.textContent = `Playing with ${voMode.value==='custom'?'Custom Audio':'Google AI Studio Voice'}...`;
+    st.textContent = `Playing full lesson with ${voMode.value==='custom'?'Custom Audio':'Google AI Studio Voice'}...`;
     customAudio.onended = ()=>{
       if(myRun !== playRunId) return;
       playing = false; stepIdx = 0; playBtn.textContent = '▶ Replay';
-      prog.style.width = '100%';
-      st.textContent = 'Finished! Tap ▶ Replay.';
+      prog.style.width = '100%'; st.textContent = 'Finished! Tap ▶ Replay.';
     };
     return;
   }
 
-  // Mode 1: Built-in Voice-Synced TTS
   for(let i=startIndex; i<steps.length; i++){
     if(!playing || paused || myRun !== playRunId) return;
-    stepIdx = i; sceneIdx = steps[i].scene; subStep = steps[i].sub; curSubText = steps[i].text;
+    stepIdx = i; curStepObj = steps[i];
     prog.style.width = ((i+1)/steps.length * 100) + '%';
-    st.textContent = `Ch ${getCh().n} • Scene ${sceneIdx+1}/5 (${getMed()==='en'?'en-IN':'te-IN'})`;
+    st.textContent = `Ch ${getCh().n} • Step ${i+1}/${steps.length} • ${steps[i].title}`;
     await speakBuiltIn(steps[i].text);
   }
   if(playing && !paused && myRun === playRunId){
     playing = false; stepIdx = 0; playBtn.textContent = '▶ Replay';
-    st.textContent = 'Finished! Tap ▶ Replay or select next chapter.';
+    st.textContent = 'Full lesson finished! Tap ▶ Replay or select next chapter.';
   }
 }
 
@@ -839,7 +1283,7 @@ function togglePlayPause(){
     paused = true; playRunId++; stopVoiceOnly();
     if(rafId) cancelAnimationFrame(rafId);
     playBtn.textContent = '▶ Resume';
-    st.textContent = `Paused at Scene ${sceneIdx+1} — Tap Resume to continue.`;
+    st.textContent = `Paused at Step ${stepIdx+1} — Tap Resume to continue.`;
   } else {
     runFromStep(paused ? stepIdx : 0);
   }
@@ -847,12 +1291,12 @@ function togglePlayPause(){
 
 function resetAll(){
   playing = false; paused = false; playRunId++;
-  stepIdx = 0; sceneIdx = 0; subStep = 0; curSubText = '';
+  stepIdx = 0; curStepObj = buildSteps(getCh(), getMed())[0];
   stopVoiceOnly(); customAudio.currentTime = 0;
   if(rafId) cancelAnimationFrame(rafId);
   playBtn.textContent = '▶ Play'; prog.style.width = '0%';
-  st.textContent = 'Ready — Tap ▶ Play!';
-  drawFrame(0, 0, 0.5);
+  st.textContent = 'Ready — Full-length lesson with matched animations!';
+  drawFrame(curStepObj, 0.5);
 }
 
 playBtn.onclick = togglePlayPause;
@@ -878,7 +1322,7 @@ document.getElementById('fsBtn').onclick = ()=>{
 };
 document.getElementById('copyScriptBtn').onclick = ()=>{
   navigator.clipboard?.writeText(scriptBox.value);
-  st.textContent = '📋 Voiceover script copied! Paste in Google AI Studio or read to record.';
+  st.textContent = '📋 Full lesson script copied!';
 };
 document.getElementById('waShareBtn').onclick = async ()=>{
   const c=getCh(), m=getMed();
@@ -892,7 +1336,7 @@ document.getElementById('waShareBtn').onclick = async ()=>{
 document.getElementById('snapBtn').onclick = ()=>{
   const a=document.createElement('a');
   a.href=cv.toDataURL('image/png');
-  a.download=`TS_SSC_PS_Ch${getCh().n}_Scene${sceneIdx+1}.png`;
+  a.download=`TS_SSC_PS_Ch${getCh().n}_Step${stepIdx+1}.png`;
   a.click();
   st.textContent='Current slide PNG saved!';
 };
